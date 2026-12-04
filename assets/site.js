@@ -49,7 +49,7 @@ try { seen = localStorage.getItem('liqdIntro') === '1'; } catch (e) {}
 const wantIntro = !reduce && !params.has('nointro') && CONFIG.intro && (!seen || params.has('intro'));
 let startHero = () => {};
 if (wantIntro && $('#intro')) {
-  const intro = $('#intro'); intro.hidden = false; document.body.classList.add('lock');
+  const intro = $('#intro'); intro.querySelectorAll('[data-src]').forEach(i => i.src = i.dataset.src); intro.hidden = false; document.body.classList.add('lock');
   const timers = [];
   const done = () => {
     timers.forEach(clearTimeout);
@@ -87,7 +87,7 @@ startHero = () => {
 
 /* ---------- goo drips ---------- */
 $$('.drips').forEach(d => {
-  const n = innerWidth < 760 ? 6 : 12;
+  const n = innerWidth < 760 ? 5 : 8;
   for (let i = 0; i < n; i++) {
     const s = document.createElement('i');
     s.style.setProperty('--x', (4 + Math.random() * 92) + '%');
@@ -144,12 +144,18 @@ if (fine && !reduce && cv) (function () {
   band.addEventListener('pointermove', e => { const b = cv.getBoundingClientRect(); tx = (e.clientX - b.left) * scale; ty = (b.height - (e.clientY - b.top)) * scale; });
   window.__ripple = (x, y) => { const b = cv.getBoundingClientRect(); clickAt = [(x - b.left) * scale, (b.height - (y - b.top)) * scale, glTime]; };
   band.addEventListener('pointerdown', e => window.__ripple(e.clientX, e.clientY));
-  new IntersectionObserver(es => { vis = es[0].isIntersecting; if (vis) loop(); }).observe(band);
+  new IntersectionObserver(es => { if (!document.documentElement.classList.contains('has-gl')) return; vis = es[0].isIntersecting; if (vis) loop(); }).observe(band);
   document.documentElement.classList.add('has-gl'); requestAnimationFrame(() => cv.classList.add('on'));
-  let raf = 0;
-  function loop() {
+  let raf = 0, last = 0; const probe = [];
+  function loop(now) {
     cancelAnimationFrame(raf);
     if (!vis) return;
+    if (now && probe.length < 75) { if (probe.prev) probe.push(now - probe.prev); probe.prev = now;
+      if (probe.length === 75) { const m = probe.slice().sort((a, b) => a - b)[37];
+        if (m > 26) { // weak GPU: fall back to the light CSS glow
+          document.documentElement.classList.remove('has-gl'); cv.classList.remove('on'); vis = false; return; } } }
+    if (now && now - last < 32) { raf = requestAnimationFrame(loop); return; }
+    last = now || performance.now();
     glTime = (performance.now() - t0) / 1000;
     mx += (tx - mx) * .08; my += (ty - my) * .08;
     gl.uniform2f(uR, W, H); gl.uniform1f(uT, glTime); gl.uniform2f(uM, mx, my); gl.uniform3f(uC, clickAt[0], clickAt[1], clickAt[2]);
@@ -344,6 +350,10 @@ if (CONFIG.demo) {
   if (CONFIG.apiUrl) setInterval(loadBoard, CONFIG.refreshMs);
 }
 }
+
+/* ---------- perf: pause off-screen animations ---------- */
+const offIO = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('off', !e.isIntersecting)), { rootMargin: '120px 0px' });
+$$('main > section, main > .hero-band, main > .tape, main > .drips, main > div > .feat, main > div > .stack, main > .phero').forEach(el => offIO.observe(el));
 
 /* ---------- reveal ---------- */
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
