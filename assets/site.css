@@ -454,3 +454,7 @@ html.wipe-in #wipe:not(.cover):not(.drain) .wl{visibility:visible}
 .racevis img.medalsbig{width:380px;max-width:86%;margin:0 auto;animation:floaty 7s ease-in-out infinite}
 .racevis .amt{margin-top:10px}
 @media (max-width:760px){.fv img.giftbig{width:200px}}
+.fv .puddle{position:absolute;left:50%;bottom:46px;width:300px;height:54px;margin-left:-150px;border-radius:50%;background:radial-gradient(ellipse at 50% 45%,rgba(143,176,255,.45),rgba(19,80,247,.22) 45%,transparent 72%);filter:blur(3px);animation:pglow 6.5s ease-in-out infinite}
+#double .fv .puddle{bottom:78px}
+@keyframes pglow{0%,100%{transform:scaleX(1);opacity:.85}50%{transform:scaleX(.82);opacity:.55}}
+@media (max-width:760px){.fv .puddle{width:220px;margin-left:-110px;bottom:34px}#double .fv .puddle{bottom:66px}}
