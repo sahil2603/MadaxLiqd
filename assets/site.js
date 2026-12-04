@@ -7,9 +7,9 @@ const CONFIG = {
   places: 10,                 // places shown on the board
   endsAt: null,               // null = end of current month (UTC), or '2027-01-01T00:00:00Z'
   players: [],                // [{ username:'abc', wagered:12345 }, ...]
-  apiUrl: null,               // JSON endpoint returning the players array (or {players:[...]})
+  apiUrl: 'https://liqd-mada-leaderboard.sahil-sah2603.workers.dev/', // Cloudflare Worker (keeps the LIQD key secret)
   refreshMs: 60000,
-  demo: true,                 // PREVIEW ONLY: fills the board with fake players. Set false before going live.
+  demo: false,                // true = fake preview players (never use live)
   intro: true                 // splash intro on first visit (add ?intro to the URL to replay it)
 };
 /* ======================================================= */
