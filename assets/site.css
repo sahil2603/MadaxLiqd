@@ -504,3 +504,4 @@ html.wipe-in #wipe:not(.cover):not(.drain) .wl{visibility:visible}
 .p1 .pwag .odo{font-size:32px}
 .trow .odo{color:#fff!important;font-size:16px!important;font-weight:700}
 @media (max-width:760px){.pwag{font-size:9px;letter-spacing:1.5px;gap:4px}.pwag .odo{font-size:16px}.p1 .pwag .odo{font-size:19px}.trow .odo{font-size:14px!important}}
+.pwag .odo{text-shadow:none;filter:drop-shadow(0 0 12px var(--glow))}
