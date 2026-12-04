@@ -49,17 +49,28 @@ try { seen = localStorage.getItem('liqdIntro') === '1'; } catch (e) {}
 const wantIntro = !reduce && !params.has('nointro') && CONFIG.intro && (!seen || params.has('intro'));
 let startHero = () => {};
 if (wantIntro && $('#intro')) {
-  const intro = $('#intro'); intro.querySelectorAll('[data-src]').forEach(i => i.src = i.dataset.src); intro.hidden = false; document.body.classList.add('lock');
+  const intro = $('#intro');
+  intro.querySelectorAll('[data-src]').forEach(i => i.src = i.dataset.src);
+  document.body.classList.add('lock');
   const timers = [];
+  let finished = false;
   const done = () => {
+    if (finished) return; finished = true;
     timers.forEach(clearTimeout);
     intro.classList.add('out'); document.body.classList.remove('lock');
     try { localStorage.setItem('liqdIntro', '1'); } catch (e) {}
-    setTimeout(() => intro.remove(), 1000); startHero();
+    setTimeout(() => intro.remove(), 1100); startHero();
   };
-  timers.push(setTimeout(() => { $('.i-drop').classList.add('gone'); $('.i-splash').classList.add('go'); }, 720));
-  timers.push(setTimeout(() => { $('.i-word').classList.add('go'); $('.i-sub').classList.add('go'); }, 1050));
-  timers.push(setTimeout(done, 2500));
+  const play = () => {
+    intro.hidden = false;
+    timers.push(setTimeout(() => intro.classList.add('s1'), 720));   // impact: squash, ripples, droplets
+    timers.push(setTimeout(() => intro.classList.add('s2'), 980));   // brand rises from the ripple
+    timers.push(setTimeout(() => intro.classList.add('s3'), 1750));  // glow pulse on the wordmark
+    timers.push(setTimeout(done, 2900));                              // curtain lifts
+  };
+  // wait (briefly) for the drop + wordmark so nothing pops in late on slow phones
+  const imgs = [...intro.querySelectorAll('img')].map(i => i.decode ? i.decode().catch(() => {}) : Promise.resolve());
+  Promise.race([Promise.all(imgs), new Promise(r => setTimeout(r, 1400))]).then(() => { if (!finished) play(); });
   $('.i-skip').addEventListener('click', done);
   addEventListener('keydown', function k(e) { if (e.key === 'Escape') { done(); removeEventListener('keydown', k); } });
 } else { setTimeout(() => startHero(), 0); }
