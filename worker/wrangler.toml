@@ -3,10 +3,11 @@ main = "index.js"
 compatibility_date = "2026-11-01"
 
 [vars]
-# Filled in once we have LIQD's API docs:
-LIQD_API_URL = "https://REPLACE-WITH-LIQD-ENDPOINT"   # may use {start} {end} {startMs} {endMs} {startDate} {endDate}
-AUTH_STYLE = "bearer"                                  # or "header:x-api-key" or "query:apiKey"
-RACE_PERIOD = "month"                                  # or "custom" with RACE_START / RACE_END
+# LIQD partner leaderboard API (docs: liqd-affiliate-leaderboard-api). period=month = current UTC calendar month.
+# For a custom race use: ?from={startS}&to={endS}&sort=wageredUsdc&limit=100 with RACE_PERIOD="custom", RACE_START, RACE_END (00:00 UTC)
+LIQD_API_URL = "https://liqd.com/api/partner/v1/leaderboard?period=month&sort=wageredUsdc&limit=100"
+AUTH_STYLE = "bearer"
+RACE_PERIOD = "month"
 PLACES = "10"
 CACHE_SECONDS = "60"
 ALLOWED_ORIGINS = "https://sahil2603.github.io,https://liqdvip.com,https://www.liqdvip.com,https://liqd.vip"

@@ -57,6 +57,7 @@ function buildUpstream(env) {
   const { start, end } = raceWindow(env);
   const fill = s => s.replace('{start}', encodeURIComponent(start.toISOString())).replace('{end}', encodeURIComponent(end.toISOString()))
                      .replace('{startMs}', start.getTime()).replace('{endMs}', end.getTime())
+                     .replace('{startS}', Math.floor(start.getTime() / 1000)).replace('{endS}', Math.floor(end.getTime() / 1000))
                      .replace('{startDate}', start.toISOString().slice(0, 10)).replace('{endDate}', end.toISOString().slice(0, 10));
   const url = new URL(fill(env.LIQD_API_URL));
   const headers = { Accept: 'application/json' };
@@ -67,16 +68,14 @@ function buildUpstream(env) {
   return { url: url.toString(), headers };
 }
 
-// Accepts the common shapes casino APIs return and keeps only what the site needs.
+// LIQD partner API: { data: { players: [{ username, ghosted, xp, wageredUsdc, earningsUsdc }], ... } }
+// Ghosted players must never be shown publicly; earnings (Mada's commission) never leave the Worker.
 function normalize(data, places) {
-  const list = [data, data?.data, data?.data?.data, data?.leaderboard, data?.data?.leaderboard, data?.users, data?.players, data?.referrals, data?.results, data?.entries]
-    .find(Array.isArray) || [];
-  const pick = (o, keys) => { for (const k of keys) if (o && o[k] != null && o[k] !== '') return o[k]; };
-  return list.map(o => ({
-      username: String(pick(o, ['username', 'userName', 'user_name', 'name', 'displayName', 'display_name', 'user', 'nickname']) ?? ''),
-      wagered: Number(pick(o, ['wagered', 'wager', 'totalWagered', 'total_wagered', 'wagerAmount', 'wager_amount', 'wageredUsd', 'amount', 'volume']) ?? 0),
-    }))
-    .filter(p => p.username && isFinite(p.wagered))
+  const list = Array.isArray(data?.data?.players) ? data.data.players : [];
+  return list
+    .filter(p => p && !p.ghosted && p.username)
+    .map(p => ({ username: String(p.username), wagered: Number(p.wageredUsdc) }))
+    .filter(p => isFinite(p.wagered) && p.wagered > 0)
     .sort((a, b) => b.wagered - a.wagered)
     .slice(0, places)
     .map(p => ({ username: mask(p.username), wagered: Math.round(p.wagered * 100) / 100 }));
