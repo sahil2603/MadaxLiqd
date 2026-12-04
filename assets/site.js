@@ -178,7 +178,8 @@ const tilt = $('#dTilt'), jelly = $('#dJelly');
 if (tilt) {
 if (fine && !reduce) band.addEventListener('pointermove', e => {
   const b = $('#stage').getBoundingClientRect();
-  const x = (e.clientX - (b.left + b.width / 2)) / b.width, y = (e.clientY - (b.top + b.height / 2)) / b.height;
+  const cl = v => Math.max(-.5, Math.min(.5, v));
+  const x = cl((e.clientX - (b.left + b.width / 2)) / b.width), y = cl((e.clientY - (b.top + b.height / 2)) / b.height);
   tilt.style.setProperty('--ry', (x * 26).toFixed(2) + 'deg'); tilt.style.setProperty('--rx', (-y * 22).toFixed(2) + 'deg');
 });
 band.addEventListener('pointerleave', () => { tilt.style.setProperty('--ry', '0deg'); tilt.style.setProperty('--rx', '0deg'); });
@@ -369,6 +370,11 @@ if (window.gsap) story(); else addEventListener('load', story);
 });
 
 /* ================= multi-page: nav state + liquid page transition ================= */
+const clean = p => p.replace(/\/index(\.html)?$/, '/').replace(/\.html$/, '');
+// tidy the address bar: /index.html -> /, /perks.html -> /perks
+if (/^https?:$/.test(location.protocol) && clean(location.pathname) !== location.pathname) {
+  history.replaceState(null, '', clean(location.pathname) + location.search + location.hash);
+}
 (function () {
   const page = document.body.dataset.page;
   document.querySelectorAll('[data-nav]').forEach(a => a.classList.toggle('on', a.dataset.nav === page));
@@ -393,8 +399,9 @@ if (window.gsap) story(); else addEventListener('load', story);
     const a = e.target.closest('a[href]');
     if (!a || reduce || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target === '_blank') return;
     const url = new URL(a.href, location.href);
-    if (url.origin !== location.origin || !/\.html$|\/$/.test(url.pathname)) return;
-    if (url.pathname === location.pathname) return; // same page (incl. #anchors)
+    const last = url.pathname.split('/').pop();
+    if (url.origin !== location.origin || (last.includes('.') && !last.endsWith('.html'))) return;
+    if (clean(url.pathname) === clean(location.pathname)) return; // same page (incl. #anchors)
     e.preventDefault();
     try { sessionStorage.setItem('liqdWipe', '1'); } catch (err) {}
     wipe.classList.remove('drain'); wipe.classList.add('cover');
