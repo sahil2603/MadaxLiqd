@@ -47,6 +47,7 @@ addEventListener('scroll', onScroll, { passive: true }); onScroll();
 let seen = false;
 try { seen = localStorage.getItem('liqdIntro') === '1'; } catch (e) {}
 const wantIntro = !reduce && !params.has('nointro') && CONFIG.intro && (!seen || params.has('intro'));
+if (!wantIntro || !$('#intro')) document.documentElement.classList.remove('intro-on');
 let startHero = () => {};
 if (wantIntro && $('#intro')) {
   const intro = $('#intro');
@@ -59,7 +60,7 @@ if (wantIntro && $('#intro')) {
     timers.forEach(clearTimeout);
     intro.classList.add('out'); document.body.classList.remove('lock');
     try { localStorage.setItem('liqdIntro', '1'); } catch (e) {}
-    setTimeout(() => intro.remove(), 1100); startHero();
+    setTimeout(() => { intro.remove(); document.documentElement.classList.remove('intro-on'); }, 1100); startHero();
   };
   const play = () => {
     intro.hidden = false;

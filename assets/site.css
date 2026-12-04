@@ -20,6 +20,7 @@ button{font-family:inherit}
 /* ---------- intro ---------- */
 #intro{position:fixed;inset:0;z-index:300;background:#000;transition:transform 1s cubic-bezier(.75,0,.2,1)}
 #intro[hidden]{display:none}
+html.intro-on #intro[hidden]{display:block}
 #intro.out{transform:translateY(-118%)}
 #intro .i-wave{position:absolute;left:0;bottom:-68px;width:200%;height:70px;animation:wsway 1.2s linear infinite}
 #intro .i-wave path{fill:#000}
