@@ -445,7 +445,7 @@ html.wipe-in #wipe .wmark{opacity:1}
   .stack{padding:30px 20px}
 }
 #wipe:not(.cover):not(.drain) .wl{visibility:hidden}
-html.wipe-in #wipe .wl{visibility:visible}
+html.wipe-in #wipe:not(.cover):not(.drain) .wl{visibility:visible}
 .pk .vis{right:12px;top:12px;width:92px;height:92px}
 .pk h3{margin-top:58px}
 .pk .medal{width:34px;height:34px;font-size:13px;margin-left:-2px}
