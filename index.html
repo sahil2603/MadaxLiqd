@@ -127,8 +127,11 @@ h2{margin:0;font-size:clamp(32px,4vw,46px);font-weight:700}
 .promo .txt strong{display:block;font-size:46px;line-height:1;margin-top:18px}
 .promo .txt span{display:block;font-size:17px;font-weight:700;letter-spacing:2px;margin-top:6px}
 .promo .txt small{display:block;color:var(--dim);font-size:14px;margin-top:18px}
-.promo .splash{position:absolute;right:-110px;bottom:-60px;width:380px;opacity:.85;z-index:1}
-.promo .trophy{position:absolute;right:-52px;bottom:-22px;width:290px;z-index:2}
+.promo .beam{position:absolute;right:20px;top:-40%;width:300px;height:140%;background:conic-gradient(from 180deg at 50% 100%,transparent 42%,rgba(143,176,255,.16) 47%,rgba(143,176,255,.28) 50%,rgba(143,176,255,.16) 53%,transparent 58%);filter:blur(6px);pointer-events:none}
+.promo .halo{position:absolute;right:60px;top:40px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(19,80,247,.55),rgba(19,80,247,0) 70%);animation:pulse 5s ease-in-out infinite}
+.promo .ped{position:absolute;right:46px;bottom:22px;width:250px;height:46px;border-radius:50%;background:radial-gradient(ellipse at 50% 40%,rgba(143,176,255,.55),rgba(19,80,247,.25) 45%,transparent 72%);filter:blur(2px)}
+.promo .ped::after{content:"";position:absolute;inset:6px 20px;border-radius:50%;border:1px solid rgba(143,176,255,.5);animation:ripple 3.6s ease-out infinite}
+.promo .trophy{position:absolute;right:56px;bottom:30px;width:230px;z-index:2;filter:drop-shadow(0 18px 30px rgba(0,0,0,.6))}
 .timer{display:flex;gap:10px;margin-top:24px}
 .timer div{padding:14px 18px;text-align:center;min-width:76px}
 .timer b{display:block;font-size:28px;font-variant-numeric:tabular-nums}
@@ -136,12 +139,6 @@ h2{margin:0;font-size:clamp(32px,4vw,46px);font-weight:700}
 
 .demo{display:none;margin-top:28px;padding:10px 14px;border-radius:12px;border:1px dashed rgba(243,210,122,.5);color:var(--gold);font-size:13px;letter-spacing:.5px}
 .is-demo .demo{display:inline-block}
-
-.wins{display:none;margin-top:22px;overflow:hidden;white-space:nowrap;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-.wins.on{display:block}
-.wins .wt{display:inline-flex;gap:12px;animation:marquee 40s linear infinite}
-.chip{display:inline-flex;gap:8px;align-items:center;padding:10px 16px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:14px;color:#c9ccce}
-.chip b{color:#fff}.chip em{font-style:normal;color:var(--live);font-weight:700}
 
 .podium{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px;perspective:1000px}
 .spot{position:relative;overflow:hidden;isolation:isolate;border-radius:26px;padding:30px;min-height:220px;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .2s ease-out}
@@ -152,7 +149,7 @@ h2{margin:0;font-size:clamp(32px,4vw,46px);font-weight:700}
 .spot .row{display:flex;justify-content:space-between;align-items:center}
 .spot .place{font-size:15px;font-weight:700;letter-spacing:2px}
 .spot .orb{width:44px;height:44px;border-radius:50%}
-.spot .crown{position:absolute;top:-6px;right:18px;width:96px;animation:bob 3s ease-in-out infinite;filter:drop-shadow(0 0 12px rgba(19,80,247,.8))}
+.spot .crown{width:30px;height:24px;margin-left:10px;vertical-align:-4px;animation:bob 3s ease-in-out infinite;filter:drop-shadow(0 0 8px rgba(243,210,122,.7))}
 .spot .name{font-size:24px;font-weight:700;margin-top:30px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .spot .wag{color:var(--dim);font-size:14px;margin-top:6px;line-height:1}
 .spot .prize{font-size:30px;font-weight:700;margin-top:16px}
@@ -180,7 +177,7 @@ h2{margin:0;font-size:clamp(32px,4vw,46px);font-weight:700}
 .rank i{position:absolute;right:-34px;bottom:-44px;width:120px;height:120px;border-radius:30%;transform:rotate(18deg);opacity:.9;transition:transform .5s}
 .rank:hover i{transform:rotate(30deg) scale(1.08)}
 
-.steps{display:grid;grid-template-columns:1fr 440px;gap:30px;align-items:center;min-height:620px}
+.steps{display:grid;grid-template-columns:1fr 440px;gap:30px;align-items:center}
 .step-list{display:grid;gap:16px;margin-top:30px}
 .step{display:flex;gap:20px;padding:24px}
 .step .n{flex:none;width:48px;height:48px;border-radius:50%;background:var(--blue);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px;box-shadow:0 0 24px rgba(19,80,247,.6)}
@@ -190,9 +187,9 @@ h2{margin:0;font-size:clamp(32px,4vw,46px);font-weight:700}
 .coins-float{animation:floaty 7s ease-in-out infinite}
 
 .cta{display:flex;flex-wrap:wrap;gap:28px;align-items:center;justify-content:space-between;padding:56px 44px;border-radius:32px}
-.cta>div:not(.light){flex:1 1 480px;position:relative;z-index:1}
+.cta>div:not(.light):not(.deco){flex:1 1 480px;position:relative;z-index:1}
 .cta>.btn{position:relative;z-index:1}
-.cta .deco{position:absolute;right:-50px;top:-70px;width:440px;opacity:.55;pointer-events:none;animation:bob 6s ease-in-out infinite}
+.cta .deco{position:absolute;right:-80px;top:50%;width:420px;height:420px;margin-top:-210px;border-radius:50%;background:radial-gradient(circle,rgba(19,80,247,.4),rgba(19,80,247,0) 68%);pointer-events:none;animation:pulse 6s ease-in-out infinite}
 .cta .word{width:520px;max-width:100%;margin:6px 0 0 -14px}
 .cta h2{font-size:clamp(30px,3.8vw,44px);line-height:1}
 .cta p{color:var(--muted);margin:10px 0 0;font-size:17px}
@@ -207,6 +204,15 @@ footer a{color:#c9ccce}footer a:hover{color:#fff}
 .blob.big{width:66px;height:66px;margin:-33px 0 0 -33px;opacity:.45}
 .grain{position:fixed;inset:-50%;pointer-events:none;z-index:240;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain .9s steps(4) infinite;display:none}
 
+.progress{position:fixed;left:0;top:0;height:3px;width:0;z-index:260;background:linear-gradient(90deg,rgba(19,80,247,0),#1350F7 40%,#8fb0ff);box-shadow:0 0 12px #1350F7,0 0 28px rgba(19,80,247,.7);pointer-events:none}
+.progress::after{content:"";position:absolute;right:-30px;top:50%;width:60px;height:60px;margin-top:-30px;border-radius:50%;background:radial-gradient(circle,rgba(143,176,255,.9),rgba(19,80,247,.45) 30%,transparent 68%);filter:blur(2px)}
+.totop{position:fixed;right:24px;bottom:24px;z-index:90;width:56px;height:56px;border-radius:50%;border:0;padding:0;cursor:pointer;background:rgba(17,19,23,.85);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 0 0 1px rgba(255,255,255,.08),0 10px 30px rgba(0,0,0,.5);color:#fff;display:grid;place-items:center;opacity:0;transform:translateY(16px) scale(.9);pointer-events:none;transition:opacity .35s,transform .35s var(--ease),box-shadow .3s}
+.totop.show{opacity:1;transform:none;pointer-events:auto}
+.totop:hover{box-shadow:0 0 0 1px rgba(143,176,255,.5),0 0 30px rgba(19,80,247,.6)}
+.totop svg.ring{position:absolute;inset:0;transform:rotate(-90deg)}
+.totop svg.ring circle{fill:none;stroke-width:2.5}
+.totop .arr{width:20px;height:20px;transition:transform .3s var(--ease)}
+.totop:hover .arr{transform:translateY(-3px)}
 /* reveal */
 .rv{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
 .rv.in{opacity:1;transform:none}
@@ -251,8 +257,11 @@ footer a{color:#c9ccce}footer a:hover{color:#fff}
   .timer div{min-width:0;flex:1}
   .promo{height:270px}
   .promo .txt strong{font-size:38px}
-  .promo .trophy{width:210px;right:-46px;bottom:-16px}
-  .promo .splash{width:280px;right:-90px;bottom:-50px}
+  .promo .trophy{width:140px;right:12px;bottom:26px}
+  .promo .txt{max-width:58%}
+  .promo .ped{width:160px;right:2px}
+  .promo .halo{right:10px;top:50px;width:180px;height:180px}
+  .promo .beam{right:-30px}
   .drips{height:70px;margin-bottom:-70px}
 }
 @media (prefers-reduced-motion:reduce){
@@ -277,6 +286,11 @@ footer a{color:#c9ccce}footer a:hover{color:#fff}
   <button class="i-skip" type="button">Skip</button>
 </div>
 
+<div class="progress" id="progress" aria-hidden="true"></div>
+<button class="totop" id="totop" type="button" aria-label="Back to top">
+  <svg class="ring" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="26" stroke="rgba(255,255,255,.08)"/><circle id="ringFg" cx="28" cy="28" r="26" stroke="#1350F7" stroke-linecap="round" stroke-dasharray="163.4" stroke-dashoffset="163.4"/></svg>
+  <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
 <div class="grain" aria-hidden="true"></div>
 <div class="blob" aria-hidden="true"></div>
 
@@ -342,13 +356,12 @@ footer a{color:#c9ccce}footer a:hover{color:#fff}
         </div>
         <div class="promo" id="promo">
           <div class="txt"><b>LIQD × MADA</b><strong data-pool-text>$7,500</strong><span>MONTHLY RACE</span><small>Join the race.</small></div>
-          <img class="splash" id="pSplash" src="assets/crown.webp" width="1254" height="1254" alt="" loading="lazy">
+          <div class="beam" aria-hidden="true"></div><div class="halo" aria-hidden="true"></div><div class="ped" aria-hidden="true"></div>
           <img class="trophy" id="pTrophy" src="assets/trophy.webp" width="1254" height="1254" alt="Blue glass trophy with an M emblem" loading="lazy">
         </div>
       </div>
 
       <div class="demo">DEMO DATA — preview only. Set <code>demo: false</code> in CONFIG before going live.</div>
-      <div class="wins" id="wins" aria-label="Recent big wins"><div class="wt" id="winsTrack"></div></div>
 
       <div class="podium" id="podium"></div>
       <div class="card table" role="table" aria-label="Leaderboard places 4 and below">
@@ -392,7 +405,7 @@ footer a{color:#c9ccce}footer a:hover{color:#fff}
     <div class="wrap">
       <div class="spot cta rv" id="cta">
         <div class="light"></div>
-        <img class="deco" src="assets/crown.webp" width="1254" height="1254" alt="" loading="lazy">
+        <div class="deco" aria-hidden="true"></div>
         <div><h2>BUILT DIFFERENT. JOIN WITH</h2><img class="word" src="assets/mada.webp" width="1536" height="700" alt="MADA" loading="lazy"><p>Takes a minute. Code MADA is added automatically through this link.</p></div>
         <a class="btn btn-lg metal shimmer mag" data-ref href="#">CLAIM CODE MADA</a>
       </div>
@@ -422,7 +435,6 @@ const CONFIG = {
   players: [],                // [{ username:'abc', wagered:12345 }, ...]
   apiUrl: null,               // JSON endpoint returning the players array (or {players:[...]})
   refreshMs: 60000,
-  recentWins: [],             // [{ username:'abc', game:'Plinko', amount:1240 }, ...]
   demo: true,                 // PREVIEW ONLY: fills the board with fake players. Set false before going live.
   intro: true                 // splash intro on first visit (add ?intro to the URL to replay it)
 };
@@ -445,7 +457,16 @@ $$('[data-copy]').forEach(b => b.addEventListener('click', async () => {
   const t = b.textContent; b.textContent = 'Copied ✓'; setTimeout(() => b.textContent = t, 1600);
 }));
 const hdr = $('#hdr');
-const onScroll = () => hdr.classList.toggle('scrolled', scrollY > 10);
+const prog = $('#progress'), top = $('#totop'), ringFg = $('#ringFg');
+const onScroll = () => {
+  hdr.classList.toggle('scrolled', scrollY > 10);
+  const max = document.documentElement.scrollHeight - innerHeight, k = max > 0 ? Math.min(1, scrollY / max) : 0;
+  prog.style.width = (k * 100).toFixed(2) + '%';
+  ringFg.style.strokeDashoffset = (163.4 * (1 - k)).toFixed(1);
+  top.classList.toggle('show', scrollY > 600);
+};
+top.addEventListener('click', () => scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }));
+addEventListener('resize', onScroll);
 addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
 /* ---------- intro ---------- */
@@ -646,8 +667,7 @@ const podium = $('#podium'), rowsEl = $('#rows'), rowMap = new Map(); let lastRa
 podium.innerHTML = MEDAL.map((m, i) => `
   <div class="spot rv in" data-i="${i}">
     <div class="light"></div>
-    ${i === 0 ? '<img class="crown" src="assets/crown.webp" width="1254" height="1254" alt="">' : ''}
-    <div class="row"><span class="place" style="color:${m[1]}">${m[0]}</span>${i === 0 ? '' : `<span class="orb" style="background:radial-gradient(circle at 32% 28%,#fff 0 6%,${m[1]} 40%,#111 100%)"></span>`}</div>
+    <div class="row"><span class="place" style="color:${m[1]}">${m[0]}${i === 0 ? '<svg class="crown" viewBox="0 0 30 24" aria-hidden="true"><defs><linearGradient id="gc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3c4"/><stop offset="1" stop-color="#c9962e"/></linearGradient></defs><path fill="url(#gc)" d="M2 20 0 5l8 6 7-10 7 10 8-6-2 15z"/><rect x="2" y="21" width="26" height="3" rx="1" fill="#c9962e"/></svg>' : ''}</span><span class="orb" style="background:radial-gradient(circle at 32% 28%,#fff 0 6%,${m[1]} 40%,#111 100%)"></span></div>
     <div class="name">Open spot</div>
     <div class="wag">Wagered <span class="odo">—</span></div>
     <div class="prize">${prizeFor(i)}</div>
@@ -693,13 +713,6 @@ function render(players) {
   $('#lb-note').textContent = sorted.length ? 'Usernames are partly hidden for privacy.' : 'The board fills up as players wager with code ' + CONFIG.code + '.';
 }
 
-function renderWins(list) {
-  const w = $('#wins');
-  if (!list.length) { w.classList.remove('on'); return; }
-  const html = list.map(x => `<span class="chip"><b>${esc(mask(x.username))}</b> won <em>${usd(x.amount)}</em> on ${esc(x.game)}</span>`).join('');
-  $('#winsTrack').innerHTML = html + html; w.classList.add('on');
-}
-
 async function loadBoard() {
   if (!CONFIG.apiUrl) return render(CONFIG.players);
   try { const r = await fetch(CONFIG.apiUrl, { cache: 'no-store' }); const d = await r.json(); render(Array.isArray(d) ? d : (d.players || [])); }
@@ -715,10 +728,8 @@ if (CONFIG.demo) {
     for (let k = 0; k < 3; k++) { const p = demo[Math.floor(Math.random() * demo.length)]; p.wagered += Math.round(2000 + Math.random() * 26000); }
     render(demo);
   }, 3800);
-  const games = ['Plinko', 'Mines', 'Blackjack', 'Sweet Bonanza', 'Gates of Olympus', 'Roulette'];
-  renderWins(names.slice(0, 8).map((u, i) => ({ username: u, game: games[i % games.length], amount: Math.round(300 + Math.random() * 9000) })));
 } else {
-  loadBoard(); renderWins(CONFIG.recentWins);
+  loadBoard();
   if (CONFIG.apiUrl) setInterval(loadBoard, CONFIG.refreshMs);
 }
 
@@ -734,21 +745,13 @@ function story() {
   gsap.to('#dScroll', { yPercent: 70, scale: .45, opacity: 0, ease: 'none',
     scrollTrigger: { trigger: '#heroBand', start: 'top top', end: 'bottom top', scrub: true } });
   // splash + trophy rise in the promo card
-  gsap.timeline({ scrollTrigger: { trigger: '#promo', start: 'top 92%', end: 'top 40%', scrub: true } })
-    .fromTo('#pSplash', { scale: .2, opacity: 0, yPercent: 30 }, { scale: 1, opacity: .85, yPercent: 0, ease: 'power2.out' }, 0)
-    .fromTo('#pTrophy', { yPercent: 70, opacity: 0 }, { yPercent: 0, opacity: 1, ease: 'power3.out' }, .15);
-  gsap.fromTo('#pTrophy', { rotateY: -22 }, { rotateY: 22, ease: 'none', transformPerspective: 900,
+  gsap.fromTo('#pTrophy', { yPercent: 60, opacity: 0, scale: .85 }, { yPercent: 0, opacity: 1, scale: 1, ease: 'power3.out',
+    scrollTrigger: { trigger: '#promo', start: 'top 92%', end: 'top 45%', scrub: true } });
+  gsap.fromTo('#pTrophy', { rotateY: -16 }, { rotateY: 16, ease: 'none', transformPerspective: 900,
     scrollTrigger: { trigger: '#race', start: 'top bottom', end: 'bottom top', scrub: true } });
-  // pinned steps on desktop
-  ScrollTrigger.matchMedia({
-    '(min-width: 981px)': function () {
-      const steps = gsap.utils.toArray('#steps .step');
-      steps.forEach(s => s.classList.add('in'));
-      const tl = gsap.timeline({ scrollTrigger: { trigger: '#steps', start: 'top 18%', end: '+=900', scrub: 1, pin: true } });
-      tl.from(steps.slice(1), { x: -80, opacity: 0, stagger: .35, duration: .5, ease: 'power3.out' }, 0)
-        .fromTo('#coins', { rotate: -18, scale: .8, yPercent: 12 }, { rotate: 14, scale: 1.05, yPercent: -8, duration: 1.4, ease: 'none' }, 0);
-    }
-  });
+  // steps slide in, coins turn as you pass
+  gsap.fromTo('#coins', { rotate: -16, scale: .85 }, { rotate: 12, scale: 1.04, ease: 'none',
+    scrollTrigger: { trigger: '#steps', start: 'top bottom', end: 'bottom top', scrub: true } });
 }
 if (window.gsap) story(); else addEventListener('load', story);
 });
