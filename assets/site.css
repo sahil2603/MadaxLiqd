@@ -467,3 +467,4 @@ html.wipe-in #wipe:not(.cover):not(.drain) .wl{visibility:visible}
 .off,.off *,.off *::before,.off *::after{animation-play-state:paused!important}
 .hdr.scrolled{backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 @media (hover:none),(pointer:coarse){.blob{display:none}}
+.snap>div{flex:1 1 280px;min-width:0}
