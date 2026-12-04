@@ -89,11 +89,8 @@ startHero = () => {
 $$('.drips').forEach(d => {
   const n = innerWidth < 760 ? 5 : 8;
   for (let i = 0; i < n; i++) {
-    const s = document.createElement('i');
-    s.style.setProperty('--x', (4 + Math.random() * 92) + '%');
-    s.style.setProperty('--d', (2.6 + Math.random() * 2.4) + 's');
-    s.style.setProperty('--l', (-Math.random() * 5) + 's');
-    d.appendChild(s);
+    const x = (4 + Math.random() * 92) + '%', dur = (2.8 + Math.random() * 2.4) + 's', lag = (-Math.random() * 5) + 's';
+    ['i', 'b'].forEach(tag => { const s = document.createElement(tag); s.style.setProperty('--x', x); s.style.setProperty('--d', dur); s.style.setProperty('--l', lag); d.appendChild(s); });
   }
 });
 
