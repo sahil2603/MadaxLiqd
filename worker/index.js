@@ -6,8 +6,18 @@
  *
  * Settings live in wrangler.toml [vars]. Nothing secret goes in this file.
  */
+const DEFAULTS = {
+  LIQD_API_URL: 'https://liqd.com/api/partner/v1/leaderboard?period=month&sort=wageredUsdc&limit=100',
+  AUTH_STYLE: 'bearer',
+  RACE_PERIOD: 'month',
+  PLACES: '10',
+  CACHE_SECONDS: '60',
+  ALLOWED_ORIGINS: 'https://sahil2603.github.io,https://liqdvip.com,https://www.liqdvip.com,https://liqd.vip,https://www.liqd.vip',
+};
+
 export default {
-  async fetch(request, env, ctx) {
+  async fetch(request, rawEnv, ctx) {
+    const env = { ...DEFAULTS, ...rawEnv };   // only LIQD_API_KEY (secret) has to be set in Cloudflare
     const origin = request.headers.get('Origin') || '';
     const allowed = (env.ALLOWED_ORIGINS || '').split(',').map(s => s.trim()).filter(Boolean);
     const cors = {
