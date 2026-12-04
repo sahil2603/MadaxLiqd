@@ -61,7 +61,8 @@ button{font-family:inherit}
 .hdr .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:18px;padding-bottom:18px}
 .brand{display:flex;align-items:center;gap:14px}
 .brand b{font-size:30px;font-weight:700;letter-spacing:7px}
-.brand span{font-size:13px;letter-spacing:3px;color:var(--dim)}
+.brand .x{font-size:22px;color:var(--blue);font-weight:700;text-shadow:0 0 12px rgba(19,80,247,.8)}
+.brand .m{font-size:28px;font-weight:700;letter-spacing:6px;background:linear-gradient(180deg,#eef3ff 0%,#8fb0ff 45%,#1350F7 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 10px rgba(19,80,247,.6))}
 .codepill{display:flex;align-items:center;gap:4px;padding:4px;border-radius:999px;background:var(--card);border:1px solid rgba(255,255,255,.08)}
 .codepill strong{padding:8px 14px;letter-spacing:3px}
 .nav{display:flex;align-items:center;gap:24px;font-size:15px}
@@ -301,6 +302,9 @@ footer a{color:#c9ccce}footer a:hover{color:#fff}
 @media (max-width:760px){
   .nav .link,.codepill{display:none}
   .brand b{font-size:24px}
+  .brand{gap:10px}
+  .brand .m{font-size:18px;letter-spacing:3px}
+  .brand .x{font-size:15px}
   .ranks{grid-template-columns:1fr}
   .cta{padding:40px 24px}
   .timer div{min-width:0;flex:1}
@@ -358,7 +362,7 @@ footer a{color:#c9ccce}footer a:hover{color:#fff}
 
 <header class="hdr" id="hdr">
   <div class="wrap">
-    <a href="#top" class="brand" aria-label="LIQD × MADA home"><b>LIQD</b><span>× MADA</span></a>
+    <a href="#top" class="brand" aria-label="LIQD × MADA home"><b>LIQD</b><span class="x">×</span><span class="m">MADA</span></a>
     <div class="codepill"><strong>MADA</strong><button class="btn btn-sm mag" data-copy type="button">Copy code</button></div>
     <nav class="nav">
       <a class="link" href="#race">Race</a>
