@@ -20,332 +20,16 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/drop.webp">
-<style>
-:root{
-  --bg:#000;--card:#111317;--line:rgba(255,255,255,.07);
-  --blue:#1350F7;--ice:#8fb0ff;--text:#fff;--muted:#b4b8bb;--dim:#8b9092;--live:#10cb36;
-  --gold:#f3d27a;--silver:#dde3ee;--bronze:#e0a477;
-  --ease:cubic-bezier(.2,.8,.2,1);
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;overflow-x:clip}
-body{margin:0;background:var(--bg);color:var(--text);font-family:'Bai Jamjuree',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
-body.lock{overflow:hidden}
-a{color:inherit;text-decoration:none}
-img{display:block;max-width:100%;height:auto}
-button{font-family:inherit}
-.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
-:focus-visible{outline:2px solid var(--ice);outline-offset:3px;border-radius:8px}
-.chroma{text-shadow:-2px 0 rgba(255,40,90,.32),2px 0 rgba(40,200,255,.38)}
-.chroma:hover{animation:glitch .4s steps(2) 2}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-
-/* ---------- intro ---------- */
-#intro{position:fixed;inset:0;z-index:300;background:#000;display:grid;place-items:center;clip-path:circle(150% at 50% 50%);transition:clip-path 1s cubic-bezier(.7,0,.2,1)}
-#intro.out{clip-path:circle(0% at 50% 50%)}
-#intro[hidden]{display:none}
-#intro img{position:absolute;pointer-events:none}
-.i-drop{width:min(200px,38vw);animation:fall .75s cubic-bezier(.55,0,1,.45) forwards}
-.i-drop.gone{opacity:0;transition:opacity .12s}
-.i-splash{width:min(620px,92vw);opacity:0}
-.i-splash.go{animation:splash 1.2s var(--ease) forwards}
-.i-word{width:min(680px,86vw);opacity:0;filter:blur(18px);transform:scale(.9);transition:opacity .7s,filter .7s,transform 1s var(--ease)}
-.i-word.go{opacity:1;filter:none;transform:none}
-.i-sub{position:absolute;top:calc(50% + min(170px,22vw));font-size:15px;letter-spacing:8px;color:var(--dim);opacity:0;transition:opacity .6s .3s}
-.i-sub.go{opacity:1}
-.i-skip{position:absolute;right:24px;bottom:24px;background:none;border:1px solid rgba(255,255,255,.2);color:#c9ccce;border-radius:999px;padding:10px 18px;font-size:13px;letter-spacing:1px;cursor:pointer}
-
-/* ---------- header ---------- */
-.hdr{position:sticky;top:0;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
-.hdr.scrolled{background:rgba(0,0,0,.72);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-color:var(--line)}
-.hdr .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:18px;padding-bottom:18px}
-.brand{display:flex;align-items:center;gap:14px}
-.brand b{font-size:30px;font-weight:700;letter-spacing:7px}
-.brand .x{font-size:22px;color:var(--blue);font-weight:700;text-shadow:0 0 12px rgba(19,80,247,.8)}
-.brand .m{font-size:28px;font-weight:700;letter-spacing:6px;background:linear-gradient(180deg,#eef3ff 0%,#8fb0ff 45%,#1350F7 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 10px rgba(19,80,247,.6))}
-.codepill{display:flex;align-items:center;gap:4px;padding:4px;border-radius:999px;background:var(--card);border:1px solid rgba(255,255,255,.08)}
-.codepill strong{padding:8px 14px;letter-spacing:3px}
-.nav{display:flex;align-items:center;gap:24px;font-size:15px}
-.nav a.link{color:#c9ccce;transition:color .2s}
-.nav a.link:hover{color:#fff}
-
-/* ---------- buttons ---------- */
-.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;border:0;cursor:pointer;border-radius:999px;background:var(--blue);color:#fff;font-weight:700;letter-spacing:.5px;transition:filter .2s,transform .35s var(--ease)}
-.btn:hover{filter:brightness(1.15)}
-.btn-sm{padding:11px 20px;font-size:14px}
-.btn-lg{padding:18px 34px;font-size:17px;box-shadow:0 0 50px rgba(19,80,247,.5),inset 0 1px 0 rgba(255,255,255,.35)}
-.metal{background:linear-gradient(110deg,#0e3fd0 0%,#1350F7 30%,#7fa2ff 48%,#1350F7 62%,#0e3fd0 100%);background-size:250% 100%;animation:metal 4s ease-in-out infinite}
-.btn-ghost{background:var(--card);border:1px solid rgba(255,255,255,.1);font-weight:600}
-.shimmer::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);animation:shine 3.2s ease-in-out infinite;pointer-events:none}
-.rp{position:absolute;border-radius:50%;background:rgba(255,255,255,.45);transform:scale(0);animation:rp .65s ease-out forwards;pointer-events:none}
-
-/* ---------- hero ---------- */
-.hero-band{position:relative;overflow:hidden;margin-top:-82px;padding-top:82px}
-#fluid{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 1.2s}
-#fluid.on{opacity:1}
-.fallback{position:absolute;inset:0;pointer-events:none}
-.fallback i{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;animation:drift 14s ease-in-out infinite}
-.fallback i:nth-child(1){width:420px;height:420px;right:-80px;top:80px;background:#1350F7}
-.fallback i:nth-child(2){width:300px;height:300px;right:30%;top:420px;background:#0a2a9c;animation-delay:-5s}
-.fallback i:nth-child(3){width:240px;height:240px;left:-60px;top:200px;background:#061d7a;animation-delay:-9s}
-.has-gl .fallback{display:none}
-.hero{position:relative;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:24px;padding:40px 0 80px;min-height:680px}
-.live{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--live);font-weight:600;letter-spacing:.5px}
-.live i{width:8px;height:8px;border-radius:50%;background:var(--live);box-shadow:0 0 10px var(--live);animation:blink 1.6s ease-in-out infinite}
-.hero h1{margin:18px 0 0;font-size:clamp(48px,7.4vw,100px);line-height:.95;font-weight:700;letter-spacing:-1px}
-.liquid{display:inline-block;color:transparent;-webkit-text-stroke:2px rgba(143,176,255,.65);
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='300' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='.3' stop-color='%23d6e3ff'/%3E%3Cstop offset='.45' stop-color='%231350F7'/%3E%3Cstop offset='1' stop-color='%23061d7a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 100 Q25 86 50 100 T100 100 T150 100 T200 100 V300 H0Z' fill='url(%23g)'/%3E%3C/svg%3E");
-  background-size:1.6em 300%;background-repeat:repeat-x;background-position-y:calc(var(--fill,0) * 100%);
-  -webkit-background-clip:text;background-clip:text;animation:slosh 2.2s linear infinite;filter:drop-shadow(0 0 26px rgba(19,80,247,.45));font-variant-numeric:tabular-nums}
-.hero p{margin:22px 0 0;font-size:20px;color:var(--muted);line-height:1.5;max-width:490px}
-.hero p b{color:#fff}
-.actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
-.actions .btn-ghost{padding:18px 30px;font-size:17px}
-.stage{position:relative;height:580px;display:flex;align-items:center;justify-content:center;perspective:1000px}
-.stage .glow{position:absolute;width:440px;height:440px;border-radius:50%;background:radial-gradient(circle,rgba(19,80,247,.5),rgba(19,80,247,0) 68%);animation:pulse 5s ease-in-out infinite}
-.stage .ring{position:absolute;bottom:44px;width:300px;height:70px;border-radius:50%;border:2px solid rgba(143,176,255,.5);animation:ripple 4s ease-out infinite}
-.stage .ring.r2{animation-delay:2s}
-.d-scroll{position:relative;will-change:transform}
-.d-tilt{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transform-style:preserve-3d;transition:transform .08s linear}
-.d-jelly{cursor:pointer}
-.d-jelly.wob{animation:jelly .9s var(--ease)}
-.d-jelly img{width:520px;animation:floaty 6s ease-in-out infinite;-webkit-user-drag:none;user-select:none}
-
-/* ---------- marquee + drips ---------- */
-.tape{position:relative;z-index:2;border-top:1px solid var(--line);background:#05060a;overflow:hidden;white-space:nowrap;padding:18px 0}
-.tape .track{display:inline-flex;gap:48px;animation:marquee 30s linear infinite;font-size:22px;font-weight:700;letter-spacing:2px;color:var(--dim)}
-.tape em{font-style:normal;color:var(--blue);margin-left:48px}
-.drips{position:relative;height:96px;margin-bottom:-96px;filter:url(#goo);pointer-events:none;z-index:1}
-.drips .bar{position:absolute;left:0;right:0;top:0;height:12px;background:var(--blue);box-shadow:0 0 30px var(--blue)}
-.drips i{position:absolute;top:0;width:24px;height:24px;border-radius:50%;background:var(--blue);left:var(--x);animation:drip var(--d) cubic-bezier(.6,0,.9,.6) var(--l) infinite}
-.drips.up{transform:scaleY(-1);margin:0 0 -40px;height:96px}
-
-/* ---------- sections ---------- */
-section{position:relative;padding:110px 0 30px}
-h2{margin:0;font-size:clamp(32px,4vw,46px);font-weight:700}
-.lead{margin:10px 0 0;color:var(--muted);max-width:580px;line-height:1.55;font-size:17px}
-.card{background:var(--card);border:1px solid rgba(255,255,255,.06);border-radius:22px;transition:transform .3s,border-color .3s}
-.card:hover{border-color:rgba(19,80,247,.6)}
-
-.race-top{display:grid;grid-template-columns:1fr 460px;gap:28px;align-items:center}
-.promo{position:relative;overflow:hidden;border-radius:26px;background:radial-gradient(120% 120% at 80% 30%,rgba(19,80,247,.25),#07080c 60%);border:1px solid var(--line);height:320px;perspective:900px}
-.promo .txt{position:absolute;left:28px;top:30px;z-index:3}
-.promo .txt b{display:block;font-size:13px;letter-spacing:6px;color:var(--dim)}
-.promo .txt strong{display:block;font-size:46px;line-height:1;margin-top:18px}
-.promo .txt span{display:block;font-size:17px;font-weight:700;letter-spacing:2px;margin-top:6px}
-.promo .txt small{display:block;color:var(--dim);font-size:14px;margin-top:18px}
-.promo .beam{position:absolute;right:20px;top:-40%;width:300px;height:140%;background:conic-gradient(from 180deg at 50% 100%,transparent 42%,rgba(143,176,255,.16) 47%,rgba(143,176,255,.28) 50%,rgba(143,176,255,.16) 53%,transparent 58%);filter:blur(6px);pointer-events:none}
-.promo .halo{position:absolute;right:60px;top:40px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(19,80,247,.55),rgba(19,80,247,0) 70%);animation:pulse 5s ease-in-out infinite}
-.promo .ped{position:absolute;right:46px;bottom:22px;width:250px;height:46px;border-radius:50%;background:radial-gradient(ellipse at 50% 40%,rgba(143,176,255,.55),rgba(19,80,247,.25) 45%,transparent 72%);filter:blur(2px)}
-.promo .ped::after{content:"";position:absolute;inset:6px 20px;border-radius:50%;border:1px solid rgba(143,176,255,.5);animation:ripple 3.6s ease-out infinite}
-.promo .trophy{position:absolute;right:56px;bottom:30px;width:230px;z-index:2;filter:drop-shadow(0 18px 30px rgba(0,0,0,.6))}
-.timer{display:flex;gap:10px;margin-top:24px}
-.timer div{padding:14px 18px;text-align:center;min-width:76px}
-.timer b{display:block;font-size:28px;font-variant-numeric:tabular-nums}
-.timer small{color:var(--dim);font-size:12px;letter-spacing:1px}
-
-.demo{display:none;margin-top:28px;padding:10px 14px;border-radius:12px;border:1px dashed rgba(243,210,122,.5);color:var(--gold);font-size:13px;letter-spacing:.5px}
-.is-demo .demo{display:inline-block}
-
-.podium{display:grid;grid-template-columns:1fr 1.12fr 1fr;align-items:end;gap:18px;margin-top:80px;position:relative}
-.podium::after{content:"";position:absolute;left:2%;right:2%;bottom:-34px;height:60px;border-radius:50%;background:radial-gradient(ellipse,rgba(243,198,74,.16),rgba(19,80,247,.12) 45%,transparent 72%);filter:blur(12px);pointer-events:none}
-.pcol{--h:170px;position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0}
-.pcol.p1{--h:250px;--m1:#fff3c4;--m2:#f3c64a;--m3:#7a4f0e;--glow:rgba(243,198,74,.45)}
-.pcol.p2{--h:200px;--m1:#ffffff;--m2:#c4ccd8;--m3:#4f5763;--glow:rgba(221,227,238,.32)}
-.pcol.p3{--h:160px;--m1:#ffd9b5;--m2:#d4864a;--m3:#5e2c10;--glow:rgba(224,164,119,.38)}
-.who{position:relative;display:flex;flex-direction:column;align-items:center;padding:0 8px 20px;width:100%;min-width:0;z-index:2}
-.rays{position:absolute;top:-70px;left:50%;width:300px;height:300px;margin-left:-150px;border-radius:50%;background:repeating-conic-gradient(from 0deg,rgba(243,198,74,.14) 0 6deg,transparent 6deg 18deg);-webkit-mask:radial-gradient(circle,#000 10%,transparent 65%);mask:radial-gradient(circle,#000 10%,transparent 65%);animation:spin 24s linear infinite;pointer-events:none;z-index:-1}
-.pcrown{width:48px;height:38px;margin-bottom:-4px;animation:bob 3s ease-in-out infinite;filter:drop-shadow(0 0 12px rgba(243,198,74,.8))}
-.av{position:relative;width:72px;height:72px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:22px;color:#14100a;background:radial-gradient(circle at 32% 28%,var(--m1),var(--m2) 45%,var(--m3));box-shadow:0 0 0 3px #000,0 0 0 5px var(--m2),0 0 40px var(--glow)}
-.p1 .av{width:94px;height:94px;font-size:30px}
-.plabel{margin-top:14px;font-size:13px;font-weight:700;letter-spacing:3px;color:var(--m2)}
-.pname{font-size:21px;font-weight:700;margin-top:6px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.pwag{color:var(--dim);font-size:13px;margin-top:8px;line-height:1}
-.pprize{margin-top:14px;padding:8px 18px;border-radius:999px;font-weight:700;font-size:18px;color:#14100a;background:linear-gradient(180deg,var(--m1),var(--m2));box-shadow:0 6px 24px var(--glow)}
-.ped{position:relative;width:100%;height:var(--h);border-radius:20px 20px 8px 8px;background:linear-gradient(180deg,#15171c,#0a0b0e);border:1px solid rgba(255,255,255,.07);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
-.liq{position:absolute;left:6px;right:6px;bottom:6px;height:0;border-radius:15px 15px 4px 4px;overflow:hidden;transition:height 1.9s cubic-bezier(.3,.7,.2,1);box-shadow:0 0 50px var(--glow)}
-.podium.in .liq{height:calc(100% - 12px)}
-.p2 .liq{transition-delay:.3s}.p3 .liq{transition-delay:.6s}
-.liq .body{position:absolute;inset:14px 0 0;background:linear-gradient(180deg,var(--m1) 0%,var(--m2) 32%,var(--m3) 100%)}
-.liq .wave{position:absolute;left:0;top:0;width:200%;height:28px;animation:wave 4s linear infinite}
-.liq .wave path{fill:var(--m1)}
-.liq .wave.w2{top:4px;opacity:.7;animation-duration:6.5s;animation-direction:reverse}
-.liq .wave.w2 path{fill:var(--m2)}
-.liq .sheen{position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.5) 48%,transparent 60%);background-size:260% 100%;animation:sheen 3.8s ease-in-out infinite}
-.liq .num{position:absolute;left:0;right:0;bottom:12%;font-size:clamp(56px,8vw,120px);font-weight:700;line-height:1;color:rgba(0,0,0,.26);text-shadow:0 2px 0 rgba(255,255,255,.35)}
-.liq .bub{position:absolute;bottom:6px;width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.55);left:var(--x);animation:rise var(--d) ease-in var(--l) infinite}
-.spill{position:absolute;left:12%;right:12%;bottom:-38px;height:46px;filter:url(#goo);pointer-events:none;opacity:0;transition:opacity .6s 1.6s}
-.podium.in .spill{opacity:1}
-.spill .lip{position:absolute;left:0;right:0;top:0;height:8px;border-radius:4px;background:var(--m2)}
-.spill i{position:absolute;top:0;width:14px;height:14px;border-radius:50%;background:var(--m2);left:var(--x);animation:drip var(--d) cubic-bezier(.6,0,.9,.6) var(--l) infinite}
-.pcol.up-flash .av{animation:pop .6s var(--ease)}
-.spot{position:relative;overflow:hidden;isolation:isolate;border-radius:26px;padding:30px;min-height:220px;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .2s ease-out}
-.spot::before{content:"";position:absolute;inset:-60%;background:conic-gradient(from 0deg,transparent 0 70%,var(--blue) 82%,var(--ice) 88%,transparent 95%);animation:spin 5s linear infinite;z-index:-3}
-.spot::after{content:"";position:absolute;inset:1px;border-radius:inherit;background:#0b0c10;z-index:-2}
-.spot .light{position:absolute;inset:0;z-index:-1;background:radial-gradient(260px circle at var(--mx,50%) var(--my,0%),rgba(19,80,247,.28),transparent 70%);opacity:0;transition:opacity .3s}
-.spot:hover .light{opacity:1}
-.table{margin-top:56px;overflow-x:auto}
-.trow{display:grid;grid-template-columns:64px minmax(150px,1.2fr) minmax(200px,2fr) 100px;gap:18px;align-items:center;padding:13px 24px;border-bottom:1px solid rgba(255,255,255,.05);font-size:15px;min-width:600px;line-height:1;transition:background .3s}
-.trow:last-child{border-bottom:0}
-.trow:not(.head):hover{background:rgba(19,80,247,.07)}
-.trow.head{color:var(--dim);font-size:12px;letter-spacing:1.5px;padding-top:16px;padding-bottom:16px}
-.trow.head span:last-child{text-align:right}
-.trow .rk{display:inline-grid;place-items:center;width:42px;height:30px;border-radius:10px;background:rgba(255,255,255,.05);color:#c9ccce;font-weight:700;font-size:14px}
-.trow .nm{display:flex;align-items:center;gap:12px;font-weight:600;min-width:0}
-.mini{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;background:radial-gradient(circle at 32% 28%,#8fb0ff,#1350F7 55%,#061d7a);box-shadow:0 0 14px rgba(19,80,247,.45)}
-.trow .wg{display:flex;align-items:center;gap:14px;min-width:0}
-.trow .bar{flex:1;height:8px;border-radius:99px;background:rgba(255,255,255,.06);overflow:hidden}
-.trow .bar i{position:relative;display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,#0a2a9c,#1350F7 60%,#8fb0ff);box-shadow:0 0 12px rgba(19,80,247,.7);transition:width 1.1s var(--ease);overflow:hidden}
-.trow .bar i::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);background-size:50% 100%;background-repeat:no-repeat;animation:sheen 2.6s linear infinite}
-.trow .odo{min-width:90px;text-align:right;color:#c9ccce;font-size:14px}
-.trow .pz{text-align:right;font-weight:700}
-.arrow{color:var(--ice);font-size:11px;opacity:0;transition:opacity .3s}
-.up-flash .arrow{opacity:1}
-.note{color:var(--dim);font-size:13px;margin-top:14px}
-.odo{font-variant-numeric:tabular-nums}
-.odo>span{display:inline-block;height:1em;line-height:1em;vertical-align:top}
-.oc{display:inline-block;width:.6em;text-align:center;height:1em;line-height:1em;overflow:hidden;vertical-align:top}
-.os{display:block;transition:transform 2.2s var(--ease)}
-.os span{display:block;height:1em}
-
-.ranks{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:30px}
-.rank{padding:24px;position:relative;overflow:hidden;min-height:150px}
-.rank:hover{transform:translateY(-4px)}
-.rank b,.rank p{position:relative;z-index:1}
-.rank b{font-size:24px}
-.rank p{color:var(--dim);margin:6px 0 0;max-width:55%}
-.rank img{position:absolute;right:8px;bottom:10px;width:124px;filter:drop-shadow(0 10px 24px rgba(0,0,0,.6));transition:transform .5s var(--ease)}
-.rank img.w{width:84px;right:16px;bottom:8px}
-.rank:hover img{transform:translateY(-8px) rotate(-5deg) scale(1.06)}
-.steps{display:grid;grid-template-columns:1fr 440px;gap:30px;align-items:center}
-.step-list{display:grid;gap:16px;margin-top:30px}
-.step{display:flex;gap:20px;padding:24px}
-.step .n{flex:none;width:48px;height:48px;border-radius:50%;background:var(--blue);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px;box-shadow:0 0 24px rgba(19,80,247,.6)}
-.step h3{margin:0;font-size:21px}
-.step p{margin:6px 0 0;color:var(--muted);line-height:1.5}
-.coins{filter:drop-shadow(0 20px 60px rgba(19,80,247,.35))}
-.coins-float{animation:floaty 7s ease-in-out infinite}
-
-.cta{display:flex;flex-wrap:wrap;gap:28px;align-items:center;justify-content:space-between;padding:56px 44px;border-radius:32px}
-.cta>div:not(.light):not(.deco){flex:1 1 480px;position:relative;z-index:1}
-.cta>.btn{position:relative;z-index:1}
-.cta .deco{position:absolute;right:-80px;top:50%;width:420px;height:420px;margin-top:-210px;border-radius:50%;background:radial-gradient(circle,rgba(19,80,247,.4),rgba(19,80,247,0) 68%);pointer-events:none;animation:pulse 6s ease-in-out infinite}
-.cta .word{width:520px;max-width:100%;margin:6px 0 0 -14px}
-.cta h2{font-size:clamp(30px,3.8vw,44px);line-height:1}
-.cta p{color:var(--muted);margin:10px 0 0;font-size:17px}
-
-footer{border-top:1px solid var(--line);padding:30px 0 46px;position:relative;z-index:2;background:#000}
-footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;color:var(--dim);font-size:14px}
-footer a{color:#c9ccce}footer a:hover{color:#fff}
-
-/* ---------- cursor + grain ---------- */
-.blob{position:fixed;left:0;top:0;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 8%,#8fb0ff 25%,#1350F7 62%);box-shadow:0 0 30px rgba(19,80,247,.8);pointer-events:none;z-index:250;mix-blend-mode:screen;transition:width .25s,height .25s,margin .25s,opacity .3s;opacity:0}
-.blob.on{opacity:1}
-.blob.big{width:66px;height:66px;margin:-33px 0 0 -33px;opacity:.45}
-.grain{position:fixed;inset:-50%;pointer-events:none;z-index:240;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain .9s steps(4) infinite;display:none}
-
-.progress{position:fixed;left:0;top:0;height:3px;width:0;z-index:260;background:linear-gradient(90deg,rgba(19,80,247,0),#1350F7 40%,#8fb0ff);box-shadow:0 0 12px #1350F7,0 0 28px rgba(19,80,247,.7);pointer-events:none}
-.progress::after{content:"";position:absolute;right:-30px;top:50%;width:60px;height:60px;margin-top:-30px;border-radius:50%;background:radial-gradient(circle,rgba(143,176,255,.9),rgba(19,80,247,.45) 30%,transparent 68%);filter:blur(2px)}
-.totop{--p:0;position:fixed;right:24px;bottom:24px;z-index:90;width:48px;height:60px;padding:0;border:0;background:none;cursor:pointer;opacity:0;transform:translateY(16px) scale(.9);pointer-events:none;transition:opacity .35s,transform .35s var(--ease);filter:drop-shadow(0 6px 10px rgba(0,0,0,.55)) drop-shadow(0 0 12px rgba(19,80,247,.45))}
-.totop.show{opacity:1;transform:none;pointer-events:auto;animation:tbob 3.2s ease-in-out infinite}
-.totop:hover{animation:none;transform:translateY(-6px) scale(1.06);filter:drop-shadow(0 10px 14px rgba(0,0,0,.6)) drop-shadow(0 0 22px rgba(79,123,255,.8))}
-.totop:active{transform:translateY(-2px) scale(.97)}
-.totop .shell,.totop .core{position:absolute;clip-path:polygon(50% 0,100% 50%,72% 50%,72% 100%,28% 100%,28% 50%,0 50%)}
-.totop .shell{inset:0;background:linear-gradient(180deg,#e2ebff 0%,#8fb0ff 22%,#1350F7 58%,#0a2a9c 100%)}
-.totop .core{inset:4px 5px 3px;background:#060a1c;overflow:hidden}
-.totop .lq{position:absolute;left:0;right:0;bottom:0;height:calc(18% + var(--p) * 82%);background:linear-gradient(180deg,#8fb0ff 0%,#1350F7 35%,#0a2a9c 100%);transition:height .25s ease-out}
-.totop .lq::before{content:"";position:absolute;left:0;top:-5px;width:200%;height:10px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 10' preserveAspectRatio='none'%3E%3Cpath d='M0 5 Q5 0 10 5 T20 5 T30 5 T40 5 V10 H0Z' fill='%238fb0ff'/%3E%3C/svg%3E") 0 0/20px 10px repeat-x;animation:twave 1.4s linear infinite}
-.totop .lq::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(-35deg,rgba(255,255,255,0) 0 7px,rgba(255,255,255,.16) 7px 11px);background-size:100% 26px;animation:tflow 2.4s linear infinite paused}
-.totop:hover .lq::after{animation-play-state:running}
-.totop .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-@keyframes tbob{0%,70%,100%{transform:translateY(0)}78%{transform:translateY(-7px)}86%{transform:translateY(0)}92%{transform:translateY(-3px)}}
-@keyframes twave{to{transform:translateX(-20px)}}
-@keyframes tflow{to{background-position:0 -26px}}
-/* reveal */
-.rv{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
-.rv.in{opacity:1;transform:none}
-
-@keyframes floaty{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-22px) rotate(3deg)}}
-@keyframes pulse{0%,100%{opacity:.45;transform:scale(1)}50%{opacity:.85;transform:scale(1.08)}}
-@keyframes ripple{0%{transform:scale(.6);opacity:.7}100%{transform:scale(1.6);opacity:0}}
-@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-@keyframes shine{0%{left:-60%}60%,100%{left:130%}}
-@keyframes spin{to{transform:rotate(360deg)}}
-@keyframes blink{50%{opacity:.35}}
-@keyframes slosh{to{background-position-x:1.6em}}
-@keyframes metal{0%,100%{background-position:0% 0}50%{background-position:100% 0}}
-@keyframes rp{to{transform:scale(1);opacity:0}}
-@keyframes jelly{0%{transform:scale3d(1,1,1)}25%{transform:scale3d(1.18,.82,1)}40%{transform:scale3d(.88,1.12,1)}55%{transform:scale3d(1.07,.93,1)}70%{transform:scale3d(.97,1.03,1)}100%{transform:scale3d(1,1,1)}}
-@keyframes drip{0%{transform:translateY(-8px) scale(.5)}60%{transform:translateY(46px) scale(1)}100%{transform:translateY(84px) scale(.25);opacity:0}}
-@keyframes drift{0%,100%{transform:translate(0,0)}50%{transform:translate(40px,-30px)}}
-@keyframes bob{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-6px) rotate(4deg)}}
-@keyframes wave{to{transform:translateX(-50%)}}
-@keyframes sheen{0%{background-position:160% 0}100%{background-position:-60% 0}}
-@keyframes rise{0%{transform:translateY(0) scale(.5);opacity:0}20%{opacity:.8}100%{transform:translateY(-160px) scale(1);opacity:0}}
-@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.18)}100%{transform:scale(1)}}
-@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-5%,3%)}50%{transform:translate(4%,-4%)}75%{transform:translate(-3%,-2%)}100%{transform:translate(2%,4%)}}
-@keyframes glitch{0%{text-shadow:-4px 0 rgba(255,40,90,.6),4px 0 rgba(40,200,255,.6)}100%{text-shadow:3px 0 rgba(255,40,90,.6),-3px 0 rgba(40,200,255,.6)}}
-@keyframes splash{0%{opacity:0;transform:scale(.25) translateY(25%)}25%{opacity:1}75%{opacity:.9}100%{opacity:0;transform:scale(1.15) translateY(-4%)}}
-@keyframes fall{from{transform:translateY(-75vh) scale(.6)}to{transform:translateY(0) scale(1)}}
-
-@media (pointer:fine) and (min-width:900px){.grain{display:block}}
-@media (max-width:980px){
-  .hero,.race-top,.steps{grid-template-columns:1fr}
-  .hero{min-height:0;padding-top:10px}
-  .stage{height:420px;order:-1}
-  .d-jelly img{width:min(380px,100%)}
-  .stage .glow{width:min(440px,90vw);height:min(440px,90vw)}
-  .ranks{grid-template-columns:repeat(2,1fr)}
-  .steps{min-height:0}
-  .steps .coins{max-width:360px;margin:0 auto}
-}
-@media (max-width:760px){
-  .nav .link,.codepill{display:none}
-  .brand b{font-size:24px}
-  .brand{gap:10px}
-  .brand .m{font-size:18px;letter-spacing:3px}
-  .brand .x{font-size:15px}
-  .ranks{grid-template-columns:1fr}
-  .cta{padding:40px 24px}
-  .timer div{min-width:0;flex:1}
-  .podium{gap:8px;margin-top:56px}
-  .pcol.p1{--h:170px}.pcol.p2{--h:130px}.pcol.p3{--h:108px}
-  .av{width:50px;height:50px;font-size:16px}.p1 .av{width:64px;height:64px;font-size:20px}
-  .pcrown{width:34px;height:27px}
-  .rays{width:200px;height:200px;margin-left:-100px;top:-50px}
-  .who{padding:0 2px 14px}
-  .plabel{font-size:11px;letter-spacing:2px;margin-top:10px}
-  .pname{font-size:14px}.pwag{font-size:11px}
-  .pprize{font-size:13px;padding:6px 10px;margin-top:10px}
-  .liq .num{font-size:44px}
-  .trow{grid-template-columns:44px minmax(0,1fr) auto 52px;gap:10px;padding:12px 14px;min-width:0;font-size:14px}
-  .trow .bar{display:none}
-  .trow .odo{min-width:0;font-size:13px}
-  .trow .rk{width:36px;height:28px;font-size:12px}
-  .mini{width:28px;height:28px;font-size:10px}
-  .trow .nm{gap:8px}
-  .promo{height:270px}
-  .promo .txt strong{font-size:38px}
-  .promo .trophy{width:140px;right:12px;bottom:26px}
-  .promo .txt{max-width:58%}
-  .promo .ped{width:160px;right:2px}
-  .promo .halo{right:10px;top:50px;width:180px;height:180px}
-  .promo .beam{right:-30px}
-  .drips{height:70px;margin-bottom:-70px}
-}
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition:none!important}
-  .rv{opacity:1;transform:none}
-  #intro,.blob,.grain,.drips{display:none!important}
-  .liquid{--fill:.46!important}
-}
-</style>
+<link rel="stylesheet" href="assets/site.css">
+<script>try{if(sessionStorage.getItem('liqdWipe'))document.documentElement.classList.add('wipe-in')}catch(e){}</script>
 </head>
-<body>
+<body data-page="home">
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <filter id="goo"><feGaussianBlur in="SourceGraphic" stdDeviation="8" result="b"/><feColorMatrix in="b" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -10"/></filter>
 </svg>
+
+<div id="wipe" aria-hidden="true"><div class="wl"><svg class="wt" viewBox="0 0 1200 70" preserveAspectRatio="none"><path d="M0 35 Q75 5 150 35 T300 35 T450 35 T600 35 T750 35 T900 35 T1050 35 T1200 35 V70 H0Z"/><path d="M0 42 Q75 18 150 42 T300 42 T450 42 T600 42 T750 42 T900 42 T1050 42 T1200 42 V70 H0Z"/></svg><svg class="wb" viewBox="0 0 1200 70" preserveAspectRatio="none"><path d="M0 35 Q75 5 150 35 T300 35 T450 35 T600 35 T750 35 T900 35 T1050 35 T1200 35 V70 H0Z"/><path d="M0 42 Q75 18 150 42 T300 42 T450 42 T600 42 T750 42 T900 42 T1050 42 T1200 42 V70 H0Z"/></svg><div class="wmark">LIQD <i>×</i> MADA</div></div></div>
 
 <div id="intro" hidden>
   <img class="i-drop" src="assets/drop.webp" alt="">
@@ -362,11 +46,12 @@ footer a{color:#c9ccce}footer a:hover{color:#fff}
 
 <header class="hdr" id="hdr">
   <div class="wrap">
-    <a href="#top" class="brand" aria-label="LIQD × MADA home"><b>LIQD</b><span class="x">×</span><span class="m">MADA</span></a>
+    <a href="index.html" class="brand" aria-label="LIQD × MADA home"><b>LIQD</b><span class="x">×</span><span class="m">MADA</span></a>
     <div class="codepill"><strong>MADA</strong><button class="btn btn-sm mag" data-copy type="button">Copy code</button></div>
-    <nav class="nav">
-      <a class="link" href="#race">Race</a>
-      <a class="link" href="#vip">VIP</a>
+    <nav class="nav" aria-label="Main">
+      <a class="link" data-nav="home" href="index.html">Home</a>
+      <a class="link" data-nav="leaderboard" href="leaderboard.html">Leaderboard</a>
+      <a class="link" data-nav="perks" href="perks.html">Perks</a>
       <a class="link" href="https://www.betmada.com/">BetMada</a>
       <a class="btn btn-sm mag" data-ref href="#">JOIN LIQD</a>
     </nav>
@@ -385,7 +70,7 @@ footer a{color:#c9ccce}footer a:hover{color:#fff}
           <p>Sign up on LIQD with code <b>MADA</b>. Every bet you place moves you up Mada's private leaderboard.</p>
           <div class="actions">
             <a class="btn btn-lg metal shimmer mag" data-ref href="#">COMPETE NOW</a>
-            <a class="btn btn-ghost mag" href="#race">VIEW LEADERBOARD</a>
+            <a class="btn btn-ghost mag" href="leaderboard.html">VIEW LEADERBOARD</a>
           </div>
         </div>
         <div class="stage" id="stage">
@@ -406,13 +91,26 @@ footer a{color:#c9ccce}footer a:hover{color:#fff}
   <div class="tape" aria-hidden="true"><div class="track" id="track"></div></div>
   <div class="drips" aria-hidden="true" id="drips1"><div class="bar"></div></div>
 
-  <section id="race">
+  <div class="tape" aria-hidden="true"><div class="track" id="track"></div></div>
+  <div class="drips" aria-hidden="true"><div class="bar"></div></div>
+
+  <section id="why">
     <div class="wrap">
-      <div class="race-top">
-        <div class="rv">
-          <h2 class="chroma"><span data-pool-text>$7,500</span> Monthly Race</h2>
-          <div class="live" style="margin-top:10px"><i></i>LIVE</div>
-          <p class="lead">Slots, live tables, Originals, sports — every eligible bet under code MADA counts. When the countdown hits zero, the top players get paid and the board resets.</p>
+      <div class="rv"><h2 class="chroma">Why play on LIQD</h2><p class="lead">Mada's race is the bonus. Here's what LIQD gives you on top of it.</p></div>
+      <div class="perkgrid">
+        <a class="pk rv" href="perks.html#instant"><span class="vis"><img src="assets/coins.webp" width="1254" height="1254" alt="" loading="lazy"></span><span class="tag">PAYMENTS</span><h3>Instant crypto deposits and withdrawals</h3><p>12 coins supported, and your balance stays in the coin you send.</p><span class="go">See details</span></a>
+        <a class="pk rv" href="perks.html#double"><span class="vis" style="display:grid;place-items:center"><span class="x2">2×</span></span><span class="tag live">DECEMBER</span><h3>Double Weekly</h3><p>Your weekly bonus, paid twice a week, all December.</p><span class="go">See details</span></a>
+        <a class="pk rv" href="perks.html#transfer"><span class="vis"><img src="assets/gold.webp" width="602" height="480" alt="" loading="lazy" style="margin-top:28px"></span><span class="tag">VIP</span><h3>VIP Transfer</h3><p>Already VIP somewhere else? Bring your status and skip the grind.</p><span class="go">See details</span></a>
+        <a class="pk rv" href="perks.html#race25"><span class="vis" style="display:grid;place-items:center"><span class="medals"><span class="medal s">2</span><span class="medal g">1</span><span class="medal b">3</span></span></span><span class="tag live">LIVE</span><h3>$25,000 Biweekly Race</h3><p>LIQD's own race. Your bets count there and on Mada's board.</p><span class="go">See details</span></a>
+      </div>
+    </div>
+  </section>
+  <section>
+    <div class="wrap">
+      <div class="snap rv">
+        <div>
+          <div class="live"><i></i>LIVE NOW</div>
+          <h2 class="chroma" style="margin-top:10px"><span data-pool-text>$7,500</span> Monthly Race</h2>
           <div class="timer" role="timer" aria-label="Time left in this month's race">
             <div class="card"><b id="t-d">00</b><small>DAYS</small></div>
             <div class="card"><b id="t-h">00</b><small>HRS</small></div>
@@ -420,53 +118,20 @@ footer a{color:#c9ccce}footer a:hover{color:#fff}
             <div class="card"><b id="t-s">00</b><small>SEC</small></div>
           </div>
         </div>
-        <div class="promo" id="promo">
-          <div class="txt"><b>LIQD × MADA</b><strong data-pool-text>$7,500</strong><span>MONTHLY RACE</span><small>Join the race.</small></div>
-          <div class="beam" aria-hidden="true"></div><div class="halo" aria-hidden="true"></div><div class="ped" aria-hidden="true"></div>
-          <img class="trophy" id="pTrophy" src="assets/trophy.webp" width="1254" height="1254" alt="Blue glass trophy with an M emblem" loading="lazy">
-        </div>
-      </div>
-
-      <div class="demo">DEMO DATA — preview only. Set <code>demo: false</code> in CONFIG before going live.</div>
-
-      <div class="podium rv" id="podium"></div>
-      <div class="card table" role="table" aria-label="Leaderboard places 4 and below">
-        <div class="trow head" role="row"><span>RANK</span><span>PLAYER</span><span>WAGERED</span><span>PRIZE</span></div>
-        <div id="rows"></div>
-      </div>
-      <p class="note" id="lb-note"></p>
-    </div>
-  </section>
-
-  <section id="vip">
-    <div class="wrap">
-      <div class="rv">
-        <h2 class="chroma">Your LIQD VIP journey</h2>
-        <p class="lead">Everyone starts at Water. Wager to rank up and unlock rakeback, reload, weekly and monthly bonuses on LIQD.</p>
-      </div>
-      <div class="ranks">
-        <div class="card rank rv"><b>Water</b><p>Where everyone starts</p><img class="w" src="assets/water.webp" width="380" height="564" alt="" loading="lazy"></div>
-        <div class="card rank rv"><b>Bronze</b><p>$5,000 wagered</p><img src="assets/bronze.webp" width="601" height="474" alt="" loading="lazy"></div>
-        <div class="card rank rv"><b>Silver</b><p>$35,000 wagered</p><img src="assets/silver.webp" width="606" height="478" alt="" loading="lazy"></div>
-        <div class="card rank rv"><b>Gold</b><p>$150,000 wagered</p><img src="assets/gold.webp" width="602" height="480" alt="" loading="lazy"></div>
+        <a class="btn btn-lg metal shimmer mag" href="leaderboard.html">VIEW LEADERBOARD</a>
       </div>
     </div>
   </section>
-
   <section id="how">
-    <div class="wrap steps" id="steps">
-      <div>
-        <h2 class="chroma rv">Three steps in.</h2>
-        <div class="step-list">
-          <div class="card step rv"><div class="n">1</div><div><h3>Join through Mada</h3><p>Use any button on this page — code MADA is applied through the link — or enter it at sign-up.</p></div></div>
-          <div class="card step rv"><div class="n">2</div><div><h3>Deposit in crypto</h3><p>LIQD takes 12 cryptocurrencies and keeps your balance in the coin you send.</p></div></div>
-          <div class="card step rv"><div class="n">3</div><div><h3>Climb the board</h3><p>Casino, Originals and sports wagers all count. The pool pays out every month.</p></div></div>
-        </div>
+    <div class="wrap">
+      <h2 class="chroma rv" style="text-align:center">Three steps in.</h2>
+      <div class="flow">
+        <div class="st rv"><div class="n">1</div><h3>Join through Mada</h3><p>Use any button on this site. Code MADA is applied through the link, or enter it at sign-up.</p></div>
+        <div class="st rv"><div class="n">2</div><h3>Deposit in crypto</h3><p>Pick from 12 coins. Your balance stays in the coin you send.</p></div>
+        <div class="st rv"><div class="n">3</div><h3>Climb the board</h3><p>Casino, Originals and sports all count. The pool pays out every month.</p></div>
       </div>
-      <div class="coins-float"><img class="coins" id="coins" src="assets/coins.webp" width="1254" height="1254" alt="Blue, silver and gold liquid coins" loading="lazy"></div>
     </div>
   </section>
-
   <section>
     <div class="wrap">
       <div class="spot cta rv" id="cta">
@@ -477,7 +142,8 @@ footer a{color:#c9ccce}footer a:hover{color:#fff}
       </div>
     </div>
   </section>
-  <div class="drips up" aria-hidden="true" id="drips2"><div class="bar"></div></div>
+  </section>
+  <div class="drips up" aria-hidden="true"><div class="bar"></div></div>
 </main>
 
 <footer>
@@ -487,371 +153,15 @@ footer a{color:#c9ccce}footer a:hover{color:#fff}
   </div>
 </footer>
 
+<nav class="mnav" aria-label="Pages">
+  <a data-nav="home" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/></svg>Home</a>
+  <a data-nav="leaderboard" href="leaderboard.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>Race</a>
+  <a data-nav="perks" href="perks.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M12 8S10 3 7.5 4 9 8 12 8zM12 8s2-5 4.5-4S15 8 12 8z"/></svg>Perks</a>
+  <a data-ref href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"/></svg>Join</a>
+</nav>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-<script>
-/* ======================= EDIT ME ======================= */
-const CONFIG = {
-  code: 'MADA',
-  referral: 'https://liqd.com/?invite=mada',
-  pool: 7500,                 // monthly prize pool in USD
-  prizes: [],                 // prize per place, 1st first, e.g. [3000,1500,1000,600,400,300,250,200,150,100]
-  places: 10,                 // places shown on the board
-  endsAt: null,               // null = end of current month (UTC), or '2027-01-01T00:00:00Z'
-  players: [],                // [{ username:'abc', wagered:12345 }, ...]
-  apiUrl: null,               // JSON endpoint returning the players array (or {players:[...]})
-  refreshMs: 60000,
-  demo: true,                 // PREVIEW ONLY: fills the board with fake players. Set false before going live.
-  intro: true                 // splash intro on first visit (add ?intro to the URL to replay it)
-};
-/* ======================================================= */
-document.addEventListener('DOMContentLoaded', () => {
-const $ = s => document.querySelector(s);
-const $$ = s => [...document.querySelectorAll(s)];
-const usd = n => '$' + Number(n).toLocaleString('en-US', { maximumFractionDigits: 0 });
-const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
-const mask = u => u.length <= 3 ? u[0] + '**' : u.slice(0, 2) + '*'.repeat(Math.min(4, u.length - 3)) + u.slice(-1);
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const fine = matchMedia('(pointer: fine) and (min-width: 900px)').matches;
-const params = new URLSearchParams(location.search);
-
-/* ---------- basics ---------- */
-$$('[data-ref]').forEach(a => { a.href = CONFIG.referral; a.rel = 'noopener'; });
-$$('[data-pool-text]').forEach(el => el.textContent = usd(CONFIG.pool));
-$$('[data-copy]').forEach(b => b.addEventListener('click', async () => {
-  try { await navigator.clipboard.writeText(CONFIG.code); } catch (e) {}
-  const t = b.textContent; b.textContent = 'Copied ✓'; setTimeout(() => b.textContent = t, 1600);
-}));
-const hdr = $('#hdr');
-const prog = $('#progress'), top = $('#totop');
-const onScroll = () => {
-  hdr.classList.toggle('scrolled', scrollY > 10);
-  const max = document.documentElement.scrollHeight - innerHeight, k = max > 0 ? Math.min(1, scrollY / max) : 0;
-  prog.style.width = (k * 100).toFixed(2) + '%';
-  top.style.setProperty('--p', k.toFixed(3));
-  top.classList.toggle('show', scrollY > 600);
-};
-top.addEventListener('click', () => scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }));
-addEventListener('resize', onScroll);
-addEventListener('scroll', onScroll, { passive: true }); onScroll();
-
-/* ---------- intro ---------- */
-let seen = false;
-try { seen = localStorage.getItem('liqdIntro') === '1'; } catch (e) {}
-const wantIntro = !reduce && !params.has('nointro') && CONFIG.intro && (!seen || params.has('intro'));
-let startHero = () => {};
-if (wantIntro) {
-  const intro = $('#intro'); intro.hidden = false; document.body.classList.add('lock');
-  const timers = [];
-  const done = () => {
-    timers.forEach(clearTimeout);
-    intro.classList.add('out'); document.body.classList.remove('lock');
-    try { localStorage.setItem('liqdIntro', '1'); } catch (e) {}
-    setTimeout(() => intro.remove(), 1000); startHero();
-  };
-  timers.push(setTimeout(() => { $('.i-drop').classList.add('gone'); $('.i-splash').classList.add('go'); }, 720));
-  timers.push(setTimeout(() => { $('.i-word').classList.add('go'); $('.i-sub').classList.add('go'); }, 1050));
-  timers.push(setTimeout(done, 2500));
-  $('.i-skip').addEventListener('click', done);
-  addEventListener('keydown', function k(e) { if (e.key === 'Escape') { done(); removeEventListener('keydown', k); } });
-} else { setTimeout(() => startHero(), 0); }
-
-/* ---------- hero ticker + liquid fill ---------- */
-const tickEl = $('#ticker'), liq = $('#liquid');
-startHero = () => {
-  const end = CONFIG.pool, t0 = performance.now(), dur = 1900;
-  if (reduce) { tickEl.textContent = end.toLocaleString('en-US'); liq.style.setProperty('--fill', .46); return; }
-  (function step(t) {
-    const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
-    tickEl.textContent = Math.round(end * e).toLocaleString('en-US');
-    liq.style.setProperty('--fill', (e * .46).toFixed(3));
-    if (k < 1) requestAnimationFrame(step);
-  })(t0);
-};
-
-/* ---------- marquee ---------- */
-(function () {
-  const words = ['CODE ' + CONFIG.code, usd(CONFIG.pool) + ' MONTHLY', 'LIQD ORIGINALS', 'CASINO + SPORTS', '12 CRYPTOS', 'EVERY BET COUNTS'];
-  const html = words.map(w => `<span>${esc(w)}<em>◆</em></span>`).join('');
-  $('#track').innerHTML = html + html + html + html;
-})();
-
-/* ---------- goo drips ---------- */
-$$('.drips').forEach(d => {
-  const n = innerWidth < 760 ? 6 : 12;
-  for (let i = 0; i < n; i++) {
-    const s = document.createElement('i');
-    s.style.setProperty('--x', (4 + Math.random() * 92) + '%');
-    s.style.setProperty('--d', (2.6 + Math.random() * 2.4) + 's');
-    s.style.setProperty('--l', (-Math.random() * 5) + 's');
-    d.appendChild(s);
-  }
-});
-
-/* ---------- WebGL liquid hero (desktop) ---------- */
-const band = $('#heroBand'), cv = $('#fluid');
-let clickAt = [-9999, -9999, -99], glTime = 0;
-if (fine && !reduce) (function () {
-  const gl = cv.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'high-performance' });
-  if (!gl) return;
-  const vs = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
-  const fs = `precision highp float;uniform vec2 r;uniform float t;uniform vec2 m;uniform vec3 c;
-  float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
-  float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
-  float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n(p);p=p*2.02+vec2(1.7,9.2);a*=.5;}return v;}
-  void main(){
-    vec2 uv=gl_FragCoord.xy/r;vec2 p=(gl_FragCoord.xy-.5*r)/r.y;
-    vec2 mp=(m-.5*r)/r.y;float d=length(p-mp);
-    p+=(p-mp)*.12*exp(-d*3.5);
-    vec2 cp=(c.xy-.5*r)/r.y;float ct=t-c.z;float cd=length(p-cp);
-    float rip=sin(cd*36.-ct*10.)*exp(-cd*3.5)*exp(-ct*1.4)*step(0.,ct);
-    p+=normalize(p-cp+1e-4)*rip*.025;
-    float T=t*.07;
-    vec2 q=vec2(fbm(p*1.5+T),fbm(p*1.5+vec2(5.2,1.3)-T));
-    vec2 w=vec2(fbm(p*1.5+3.*q+vec2(1.7,9.2)+T*1.4),fbm(p*1.5+3.*q+vec2(8.3,2.8)-T));
-    float f=fbm(p*1.5+3.*w);
-    vec3 col=mix(vec3(0.),vec3(.012,.04,.2),smoothstep(.3,.75,f));
-    col=mix(col,vec3(.075,.31,.97),smoothstep(.66,.92,f)*.42);
-    col+=vec3(.56,.69,1.)*(1.-smoothstep(0.,.014,abs(f-.68)))*.16;
-    col+=vec3(.3,.45,1.)*exp(-d*4.)*.22;
-    col+=vec3(.6,.75,1.)*abs(rip)*.55;
-    col*=mix(.2,.85,smoothstep(.15,.8,uv.x));
-    col*=smoothstep(0.,.25,uv.y);
-    gl_FragColor=vec4(col,1.);
-  }`;
-  const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null; };
-  const v = sh(gl.VERTEX_SHADER, vs), f = sh(gl.FRAGMENT_SHADER, fs);
-  if (!v || !f) return;
-  const pr = gl.createProgram(); gl.attachShader(pr, v); gl.attachShader(pr, f); gl.linkProgram(pr);
-  if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return;
-  gl.useProgram(pr);
-  const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,1,-1,-1,1,1,1]), gl.STATIC_DRAW);
-  const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-  const U = k => gl.getUniformLocation(pr, k), uR = U('r'), uT = U('t'), uM = U('m'), uC = U('c');
-  let scale = .5, W = 1, H = 1, mx = 0, my = 0, tx = 0, ty = 0, vis = true, t0 = performance.now();
-  const size = () => { const b = cv.getBoundingClientRect(); W = Math.max(1, Math.round(b.width * scale)); H = Math.max(1, Math.round(b.height * scale)); cv.width = W; cv.height = H; gl.viewport(0, 0, W, H); tx = mx = W * .7; ty = my = H * .5; };
-  size(); addEventListener('resize', size);
-  band.addEventListener('pointermove', e => { const b = cv.getBoundingClientRect(); tx = (e.clientX - b.left) * scale; ty = (b.height - (e.clientY - b.top)) * scale; });
-  window.__ripple = (x, y) => { const b = cv.getBoundingClientRect(); clickAt = [(x - b.left) * scale, (b.height - (y - b.top)) * scale, glTime]; };
-  band.addEventListener('pointerdown', e => window.__ripple(e.clientX, e.clientY));
-  new IntersectionObserver(es => { vis = es[0].isIntersecting; if (vis) loop(); }).observe(band);
-  document.documentElement.classList.add('has-gl'); requestAnimationFrame(() => cv.classList.add('on'));
-  let raf = 0;
-  function loop() {
-    cancelAnimationFrame(raf);
-    if (!vis) return;
-    glTime = (performance.now() - t0) / 1000;
-    mx += (tx - mx) * .08; my += (ty - my) * .08;
-    gl.uniform2f(uR, W, H); gl.uniform1f(uT, glTime); gl.uniform2f(uM, mx, my); gl.uniform3f(uC, clickAt[0], clickAt[1], clickAt[2]);
-    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-    raf = requestAnimationFrame(loop);
-  }
-  loop();
-})();
-
-/* ---------- drop: fades + sinks as the hero scrolls away ---------- */
-const dScroll = $('#dScroll');
-if (!reduce) {
-  let ticking = false;
-  const heroScroll = () => {
-    ticking = false;
-    const k = Math.min(1, Math.max(0, scrollY / Math.max(1, band.offsetHeight)));
-    dScroll.style.transform = `translateY(${(k * 70).toFixed(2)}%) scale(${(1 - k * .55).toFixed(3)})`;
-    dScroll.style.opacity = (1 - k).toFixed(3);
-  };
-  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(heroScroll); } }, { passive: true });
-  heroScroll();
-}
-
-/* ---------- drop: 3D tilt + jelly ---------- */
-const tilt = $('#dTilt'), jelly = $('#dJelly');
-if (fine && !reduce) band.addEventListener('pointermove', e => {
-  const b = $('#stage').getBoundingClientRect();
-  const x = (e.clientX - (b.left + b.width / 2)) / b.width, y = (e.clientY - (b.top + b.height / 2)) / b.height;
-  tilt.style.setProperty('--ry', (x * 26).toFixed(2) + 'deg'); tilt.style.setProperty('--rx', (-y * 22).toFixed(2) + 'deg');
-});
-band.addEventListener('pointerleave', () => { tilt.style.setProperty('--ry', '0deg'); tilt.style.setProperty('--rx', '0deg'); });
-const poke = e => {
-  jelly.classList.remove('wob'); void jelly.offsetWidth; jelly.classList.add('wob');
-  if (window.__ripple && e && e.clientX) window.__ripple(e.clientX, e.clientY);
-};
-jelly.addEventListener('click', poke);
-jelly.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); poke(); } });
-
-/* ---------- buttons: magnetic + ripple ---------- */
-$$('.btn').forEach(b => b.addEventListener('pointerdown', e => {
-  const r = b.getBoundingClientRect(), s = Math.max(r.width, r.height) * 2.2, d = document.createElement('span');
-  d.className = 'rp'; d.style.cssText = `width:${s}px;height:${s}px;left:${e.clientX - r.left - s / 2}px;top:${e.clientY - r.top - s / 2}px`;
-  b.appendChild(d); setTimeout(() => d.remove(), 700);
-}));
-if (fine && !reduce) $$('.mag').forEach(b => {
-  b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect(); b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .25}px,${(e.clientY - r.top - r.height / 2) * .35}px)`; });
-  b.addEventListener('pointerleave', () => b.style.transform = '');
-});
-
-/* ---------- cursor blob ---------- */
-if (fine && !reduce) (function () {
-  const bl = $('.blob'); let x = innerWidth / 2, y = innerHeight / 2, cx = x, cy = y;
-  addEventListener('pointermove', e => { x = e.clientX; y = e.clientY; bl.classList.add('on'); }, { passive: true });
-  document.addEventListener('pointerleave', () => bl.classList.remove('on'));
-  document.addEventListener('pointerover', e => bl.classList.toggle('big', !!e.target.closest('a,button,[role=button]')));
-  (function f() {
-    const dx = x - cx, dy = y - cy; cx += dx * .2; cy += dy * .2;
-    const v = Math.min(Math.hypot(dx, dy) / 60, .6), a = Math.atan2(dy, dx) * 180 / Math.PI;
-    bl.style.transform = `translate(${cx}px,${cy}px) rotate(${a}deg) scale(${1 + v},${1 - v * .45})`;
-    requestAnimationFrame(f);
-  })();
-})();
-
-/* ---------- podium tilt + spotlight ---------- */
-function bindSpot(el) {
-  if (!fine || reduce) return;
-  el.addEventListener('pointermove', e => {
-    const r = el.getBoundingClientRect(), px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
-    el.style.setProperty('--mx', px * 100 + '%'); el.style.setProperty('--my', py * 100 + '%');
-    if (!el.classList.contains('cta')) { el.style.setProperty('--ry', ((px - .5) * 14).toFixed(2) + 'deg'); el.style.setProperty('--rx', ((.5 - py) * 12).toFixed(2) + 'deg'); }
-  });
-  el.addEventListener('pointerleave', () => { el.style.setProperty('--rx', '0deg'); el.style.setProperty('--ry', '0deg'); });
-}
-bindSpot($('#cta'));
-
-/* ---------- countdown ---------- */
-const raceEnd = () => { if (CONFIG.endsAt) return new Date(CONFIG.endsAt); const n = new Date(); return new Date(Date.UTC(n.getUTCFullYear(), n.getUTCMonth() + 1, 1)); };
-(function tick() {
-  let s = Math.max(0, Math.floor((raceEnd() - Date.now()) / 1000)); const p = v => String(v).padStart(2, '0');
-  $('#t-d').textContent = p(Math.floor(s / 86400)); s %= 86400;
-  $('#t-h').textContent = p(Math.floor(s / 3600)); s %= 3600;
-  $('#t-m').textContent = p(Math.floor(s / 60)); $('#t-s').textContent = p(s % 60);
-  setTimeout(tick, 1000);
-})();
-
-/* ---------- odometer ---------- */
-function odo(el, value) {
-  const s = value == null ? '—' : usd(value);
-  if (el.dataset.v === s) return; el.dataset.v = s;
-  if (value == null || reduce) { el.textContent = s; el.dataset.len = ''; return; }
-  const chars = [...s];
-  if (el.dataset.len !== String(chars.length)) {
-    el.dataset.len = chars.length;
-    el.innerHTML = chars.map(ch => /\d/.test(ch) ? `<span class="oc"><span class="os">${'0123456789'.split('').map(d => `<span>${d}</span>`).join('')}</span></span>` : `<span>${ch}</span>`).join('');
-  }
-  const strips = el.querySelectorAll('.os'); let i = 0;
-  requestAnimationFrame(() => chars.forEach(ch => { if (/\d/.test(ch)) { strips[i].style.transform = `translateY(-${ch * 10}%)`; i++; } }));
-}
-
-/* ---------- leaderboard ---------- */
-const LABEL = ['1ST', '2ND', '3RD'];
-const CROWN = '<svg class="pcrown" viewBox="0 0 30 24" aria-hidden="true"><defs><linearGradient id="gc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3c4"/><stop offset="1" stop-color="#c9962e"/></linearGradient></defs><path fill="url(#gc)" d="M2 20 0 5l8 6 7-10 7 10 8-6-2 15z"/><rect x="2" y="21" width="26" height="3" rx="1" fill="#c9962e"/></svg>';
-const prizeFor = i => CONFIG.prizes[i] != null ? usd(CONFIG.prizes[i]) : 'TBA';
-const initials = u => u ? u.slice(0, 2).toUpperCase() : '?';
-const podium = $('#podium'), rowsEl = $('#rows'), rowMap = new Map(); let lastRank = new Map();
-const WAVE = '<svg class="wave" viewBox="0 0 1200 28" preserveAspectRatio="none" aria-hidden="true"><path d="M0 14 Q150 0 300 14 T600 14 T900 14 T1200 14 V28 H0Z"/></svg>';
-const rnd = (a, b) => (a + Math.random() * (b - a)).toFixed(2);
-podium.innerHTML = [1, 0, 2].map(i => `
-  <div class="pcol p${i + 1}" data-i="${i}">
-    <div class="who">
-      ${i === 0 ? '<div class="rays" aria-hidden="true"></div>' + CROWN : ''}
-      <div class="av">?</div>
-      <div class="plabel">${LABEL[i]}</div>
-      <div class="pname">Open spot</div>
-      <div class="pwag">Wagered <span class="odo">—</span></div>
-      <div class="pprize">${prizeFor(i)}</div>
-    </div>
-    <div class="ped">
-      <div class="liq">
-        <div class="body"></div>${WAVE}${WAVE.replace('class="wave"', 'class="wave w2"')}
-        <div class="sheen"></div>
-        ${[0, 1, 2, 3].map(() => `<i class="bub" style="--x:${rnd(10, 85)}%;--d:${rnd(2.5, 4.5)}s;--l:-${rnd(0, 4)}s"></i>`).join('')}
-        <span class="num" aria-hidden="true">${i + 1}</span>
-      </div>
-      <div class="spill" aria-hidden="true"><div class="lip"></div>${[0, 1, 2, 3].map(() => `<i style="--x:${rnd(5, 88)}%;--d:${rnd(2.4, 4)}s;--l:-${rnd(0, 4)}s"></i>`).join('')}</div>
-    </div>
-  </div>`).join('');
-
-function flash(el) { el.classList.remove('up-flash'); void el.offsetWidth; el.classList.add('up-flash'); clearTimeout(el._f); el._f = setTimeout(() => el.classList.remove('up-flash'), 1500); }
-
-function render(players) {
-  const sorted = [...players].sort((a, b) => b.wagered - a.wagered).slice(0, CONFIG.places);
-  const newRank = new Map(sorted.map((p, i) => [p.username, i]));
-  const top = sorted[0] ? sorted[0].wagered : 1;
-  $$('#podium .pcol').forEach(col => {
-    const i = +col.dataset.i, p = sorted[i];
-    col.querySelector('.av').textContent = p ? initials(p.username) : '?';
-    col.querySelector('.pname').textContent = p ? mask(p.username) : 'Open spot';
-    odo(col.querySelector('.odo'), p ? p.wagered : null);
-    if (p && lastRank.has(p.username) && lastRank.get(p.username) > i) flash(col);
-  });
-  const first = new Map(); rowMap.forEach((el, k) => first.set(k, el.getBoundingClientRect().top));
-  const keep = new Set();
-  for (let j = 3; j < CONFIG.places; j++) {
-    const p = sorted[j], key = p ? 'u:' + p.username : 'e:' + j;
-    let el = rowMap.get(key);
-    if (!el) {
-      el = document.createElement('div'); el.className = 'trow'; el.setAttribute('role', 'row');
-      el.innerHTML = '<span><span class="rk"></span></span><span class="nm"></span><span class="wg"><span class="bar"><i></i></span><span class="odo"></span></span><span class="pz"></span>';
-      rowMap.set(key, el);
-    }
-    el.querySelector('.rk').textContent = '#' + (j + 1);
-    el.querySelector('.nm').innerHTML = p ? `<span class="mini">${esc(initials(p.username))}</span>${esc(mask(p.username))}<span class="arrow">▲</span>` : '<span class="mini">?</span>—';
-    el.querySelector('.bar i').style.width = p ? Math.max(4, p.wagered / top * 100).toFixed(1) + '%' : '0%';
-    odo(el.querySelector('.odo'), p ? p.wagered : null);
-    el.querySelector('.pz').textContent = prizeFor(j);
-    rowsEl.appendChild(el); keep.add(key);
-    if (p && lastRank.has(p.username) && lastRank.get(p.username) > j) flash(el);
-  }
-  rowMap.forEach((el, k) => { if (!keep.has(k)) { el.remove(); rowMap.delete(k); } });
-  if (!reduce) rowMap.forEach((el, k) => {
-    if (first.has(k)) {
-      const dy = first.get(k) - el.getBoundingClientRect().top;
-      if (dy) { el.style.transition = 'none'; el.style.transform = `translateY(${dy}px)`; requestAnimationFrame(() => requestAnimationFrame(() => { el.style.transition = 'transform .8s cubic-bezier(.2,.8,.2,1)'; el.style.transform = ''; })); }
-    } else el.animate([{ opacity: 0, transform: 'translateX(-24px)' }, { opacity: 1, transform: 'none' }], { duration: 500, easing: 'ease-out' });
-  });
-  lastRank = newRank;
-  $('#lb-note').textContent = sorted.length ? 'Usernames are partly hidden for privacy.' : 'The board fills up as players wager with code ' + CONFIG.code + '.';
-}
-
-async function loadBoard() {
-  if (!CONFIG.apiUrl) return render(CONFIG.players);
-  try { const r = await fetch(CONFIG.apiUrl, { cache: 'no-store' }); const d = await r.json(); render(Array.isArray(d) ? d : (d.players || [])); }
-  catch (e) { render(CONFIG.players); }
-}
-
-if (CONFIG.demo) {
-  document.body.classList.add('is-demo');
-  const names = ['cobaltwhale', 'liquidking', 'dripgod', 'splashzone', 'tidecaller', 'wavebreaker', 'deepblue', 'icegrinder', 'flowstate', 'puddlepro', 'rainmaker', 'currentx'];
-  const demo = names.map((u, i) => ({ username: u, wagered: Math.round(180000 / (i + 1.3) + Math.random() * 4000) }));
-  render(demo);
-  setInterval(() => {
-    const p = demo[Math.floor(Math.random() * demo.length)]; p.wagered += Math.round(1500 + Math.random() * 9000);
-    render(demo);
-  }, 9000);
-} else {
-  loadBoard();
-  if (CONFIG.apiUrl) setInterval(loadBoard, CONFIG.refreshMs);
-}
-
-/* ---------- reveal ---------- */
-const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
-$$('.rv:not(.in)').forEach(el => io.observe(el));
-
-/* ---------- GSAP scroll story ---------- */
-function story() {
-  if (reduce || !window.gsap || !window.ScrollTrigger) return;
-  gsap.registerPlugin(ScrollTrigger);
-  // drop leaves the hero, falling toward the race
-  // (drop scroll-out handled by heroScroll below)
-  // splash + trophy rise in the promo card
-  gsap.fromTo('#pTrophy', { yPercent: 60, opacity: 0, scale: .85 }, { yPercent: 0, opacity: 1, scale: 1, ease: 'power3.out',
-    scrollTrigger: { trigger: '#promo', start: 'top 92%', end: 'top 45%', scrub: true } });
-  gsap.fromTo('#pTrophy', { rotateY: -16 }, { rotateY: 16, ease: 'none', transformPerspective: 900,
-    scrollTrigger: { trigger: '#race', start: 'top bottom', end: 'bottom top', scrub: true } });
-  // steps slide in, coins turn as you pass
-  gsap.fromTo('#coins', { rotate: -16, scale: .85 }, { rotate: 12, scale: 1.04, ease: 'none',
-    scrollTrigger: { trigger: '#steps', start: 'top bottom', end: 'bottom top', scrub: true } });
-}
-if (window.gsap) story(); else addEventListener('load', story);
-});
-</script>
+<script src="assets/site.js" defer></script>
 </body>
 </html>
