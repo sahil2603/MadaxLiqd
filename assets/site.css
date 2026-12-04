@@ -450,3 +450,7 @@ html.wipe-in #wipe .wl{visibility:visible}
 .pk h3{margin-top:58px}
 .pk .medal{width:34px;height:34px;font-size:13px;margin-left:-2px}
 .pk .x2{font-size:52px}
+.fv img.giftbig{position:relative;width:270px;margin-bottom:40px;animation:floaty 6.5s ease-in-out infinite;filter:drop-shadow(0 20px 40px rgba(19,80,247,.35))}
+.racevis img.medalsbig{width:380px;max-width:86%;margin:0 auto;animation:floaty 7s ease-in-out infinite}
+.racevis .amt{margin-top:10px}
+@media (max-width:760px){.fv img.giftbig{width:200px}}
