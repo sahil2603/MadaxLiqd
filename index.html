@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LIQD × MADA — $7,500 Monthly Race | Code MADA</title>
+<meta name="description" content="Join LIQD with code MADA and race for a $7,500 monthly leaderboard. Casino, LIQD Originals and sports — every bet counts.">
+<meta property="og:title" content="LIQD × MADA — $7,500 Monthly Race">
+<meta property="og:description" content="Sign up on LIQD with code MADA and climb Mada's monthly leaderboard.">
+<meta property="og:image" content="assets/drop.webp">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CradialGradient id='g' cx='.35' cy='.3' r='.8'%3E%3Cstop offset='0' stop-color='%23fff'/%3E%3Cstop offset='.25' stop-color='%238fb0ff'/%3E%3Cstop offset='.7' stop-color='%231350F7'/%3E%3Cstop offset='1' stop-color='%23061d7a'/%3E%3C/radialGradient%3E%3C/defs%3E%3Cpath fill='url(%23g)' d='M32 4C46 22 52 32 52 42a20 20 0 0 1-40 0c0-10 6-20 20-38z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/drop.webp">
+<style>
+:root{
+  --bg:#000;--card:#111317;--card-2:#0b0c10;--line:rgba(255,255,255,.07);
+  --blue:#1350F7;--ice:#8fb0ff;--text:#fff;--muted:#b4b8bb;--dim:#8b9092;--live:#10cb36;
+  --gold:#f3d27a;--silver:#dde3ee;--bronze:#e0a477;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Bai Jamjuree',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%;height:auto}
+button{font-family:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+:focus-visible{outline:2px solid var(--ice);outline-offset:3px;border-radius:8px}
+
+/* ---------- header ---------- */
+.hdr{position:sticky;top:0;z-index:50;transition:background .3s,border-color .3s,backdrop-filter .3s;border-bottom:1px solid transparent}
+.hdr.scrolled{background:rgba(0,0,0,.72);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-color:var(--line)}
+.hdr .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:18px;padding-bottom:18px}
+.brand{display:flex;align-items:center;gap:14px}
+.brand b{font-size:30px;font-weight:700;letter-spacing:7px}
+.brand span{font-size:13px;letter-spacing:3px;color:var(--dim)}
+.codepill{display:flex;align-items:center;gap:4px;padding:4px;border-radius:999px;background:var(--card);border:1px solid rgba(255,255,255,.08)}
+.codepill strong{padding:8px 14px;letter-spacing:3px}
+.nav{display:flex;align-items:center;gap:24px;font-size:15px}
+.nav a.link{color:#c9ccce;transition:color .2s}
+.nav a.link:hover{color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:0;cursor:pointer;border-radius:999px;background:var(--blue);color:#fff;font-weight:700;letter-spacing:.5px;transition:filter .2s,transform .2s}
+.btn:hover{filter:brightness(1.15)}
+.btn:active{transform:scale(.97)}
+.btn-sm{padding:11px 20px;font-size:14px}
+.btn-lg{padding:18px 34px;font-size:17px;box-shadow:0 0 50px rgba(19,80,247,.5)}
+.btn-ghost{background:var(--card);border:1px solid rgba(255,255,255,.1);font-weight:600}
+.shimmer{position:relative;overflow:hidden}
+.shimmer::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);animation:shine 3.2s ease-in-out infinite}
+
+/* ---------- hero ---------- */
+.hero{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:24px;padding:30px 0 70px}
+.live{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--live);font-weight:600;letter-spacing:.5px}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--live);box-shadow:0 0 10px var(--live);animation:blink 1.6s ease-in-out infinite}
+.hero h1{margin:18px 0 0;font-size:clamp(48px,7.4vw,96px);line-height:.95;font-weight:700;letter-spacing:-1px}
+.hero p{margin:22px 0 0;font-size:20px;color:var(--muted);line-height:1.5;max-width:490px}
+.hero p b{color:#fff}
+.actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.actions .btn-ghost{padding:18px 30px;font-size:17px}
+.stage{position:relative;height:560px;display:flex;align-items:center;justify-content:center}
+.stage .glow{position:absolute;width:440px;height:440px;border-radius:50%;background:radial-gradient(circle,rgba(19,80,247,.55),rgba(19,80,247,0) 68%);animation:pulse 5s ease-in-out infinite}
+.stage .ring{position:absolute;bottom:42px;width:300px;height:70px;border-radius:50%;border:2px solid rgba(143,176,255,.5);animation:ripple 4s ease-out infinite}
+.stage .ring.r2{animation-delay:2s}
+.stage img{position:relative;width:520px;mix-blend-mode:screen;animation:floaty 6s ease-in-out infinite}
+
+/* ---------- marquee ---------- */
+.tape{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#05060a;overflow:hidden;white-space:nowrap;padding:18px 0}
+.tape .track{display:inline-flex;gap:48px;animation:marquee 30s linear infinite;font-size:22px;font-weight:700;letter-spacing:2px;color:var(--dim)}
+.tape em{font-style:normal;color:var(--blue);margin-left:48px}
+
+/* ---------- sections ---------- */
+section{padding:100px 0 30px}
+h2{margin:0;font-size:clamp(32px,4vw,44px);font-weight:700}
+.lead{margin:10px 0 0;color:var(--muted);max-width:580px;line-height:1.55;font-size:17px}
+.card{background:var(--card);border:1px solid rgba(255,255,255,.06);border-radius:22px;transition:transform .3s,border-color .3s}
+.card:hover{transform:translateY(-4px);border-color:rgba(19,80,247,.6)}
+
+/* race header w/ trophy promo */
+.race-top{display:grid;grid-template-columns:1fr 440px;gap:28px;align-items:center}
+.promo{position:relative;overflow:hidden;border-radius:26px;background:radial-gradient(120% 120% at 80% 30%,rgba(19,80,247,.25),#07080c 60%);border:1px solid var(--line);height:300px}
+.promo .txt{position:absolute;left:28px;top:30px;z-index:2}
+.promo .txt b{display:block;font-size:13px;letter-spacing:6px;color:var(--dim)}
+.promo .txt strong{display:block;font-size:46px;line-height:1;margin-top:18px}
+.promo .txt span{display:block;font-size:17px;font-weight:700;letter-spacing:2px;margin-top:6px}
+.promo .txt small{display:block;color:var(--dim);font-size:14px;margin-top:18px}
+.promo img{position:absolute;right:-30px;bottom:-24px;width:300px;mix-blend-mode:screen}
+.timer{display:flex;gap:10px;margin-top:24px}
+.timer div{padding:14px 18px;text-align:center;min-width:76px}
+.timer b{display:block;font-size:28px;font-variant-numeric:tabular-nums}
+.timer small{color:var(--dim);font-size:12px;letter-spacing:1px}
+
+/* podium */
+.podium{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+.spot{position:relative;overflow:hidden;isolation:isolate;border-radius:26px;padding:30px;min-height:210px}
+.spot::before{content:"";position:absolute;inset:-60%;background:conic-gradient(from 0deg,transparent 0 70%,var(--blue) 82%,var(--ice) 88%,transparent 95%);animation:spin 5s linear infinite;z-index:-2}
+.spot::after{content:"";position:absolute;inset:1px;border-radius:inherit;background:#0b0c10;z-index:-1}
+.spot .row{display:flex;justify-content:space-between;align-items:center}
+.spot .place{font-size:15px;font-weight:700;letter-spacing:2px}
+.spot .orb{width:44px;height:44px;border-radius:50%}
+.spot .name{font-size:24px;font-weight:700;margin-top:30px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.spot .wag{color:var(--dim);font-size:14px;margin-top:4px}
+.spot .prize{font-size:30px;font-weight:700;margin-top:16px}
+.table{margin-top:18px;overflow-x:auto}
+.trow{display:grid;grid-template-columns:60px minmax(140px,1fr) minmax(120px,1fr) 120px;gap:12px;padding:16px 24px;border-bottom:1px solid rgba(255,255,255,.05);font-size:15px;min-width:480px}
+.trow:last-child{border-bottom:0}
+.trow.head{color:var(--dim);font-size:12px;letter-spacing:1.5px}
+.trow span:first-child,.trow span:nth-child(3){color:var(--dim)}
+.trow span:last-child{text-align:right;font-weight:700}
+.note{color:var(--dim);font-size:13px;margin-top:14px}
+
+/* vip */
+.ranks{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:30px}
+.rank{padding:24px;position:relative;overflow:hidden;min-height:150px}
+.rank b,.rank p{position:relative;z-index:1}
+.rank b{font-size:24px}
+.rank p{color:var(--dim);margin:6px 0 0;max-width:62%}
+.rank i{position:absolute;right:-34px;bottom:-44px;width:120px;height:120px;border-radius:30%;transform:rotate(18deg);opacity:.9;transition:transform .5s}
+.rank:hover i{transform:rotate(30deg) scale(1.08)}
+
+/* steps */
+.steps{display:grid;grid-template-columns:1fr 420px;gap:30px;align-items:center}
+.step-list{display:grid;gap:16px;margin-top:30px}
+.step{display:flex;gap:20px;padding:24px}
+.step .n{flex:none;width:48px;height:48px;border-radius:50%;background:var(--blue);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px}
+.step h3{margin:0;font-size:21px}
+.step p{margin:6px 0 0;color:var(--muted);line-height:1.5}
+.coins{mix-blend-mode:screen;animation:floaty 7s ease-in-out infinite}
+
+/* cta */
+.cta{display:flex;flex-wrap:wrap;gap:28px;align-items:center;justify-content:space-between;padding:56px 44px;border-radius:32px}
+.cta h2{font-size:clamp(34px,4.6vw,52px);line-height:1}
+.cta h2 span{color:var(--ice)}
+.cta p{color:var(--muted);margin:14px 0 0;font-size:17px}
+
+footer{border-top:1px solid var(--line);margin-top:70px;padding:30px 0 46px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;color:var(--dim);font-size:14px}
+footer a{color:#c9ccce}
+footer a:hover{color:#fff}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-22px) rotate(3deg)}}
+@keyframes pulse{0%,100%{opacity:.45;transform:scale(1)}50%{opacity:.85;transform:scale(1.08)}}
+@keyframes ripple{0%{transform:scale(.6);opacity:.7}100%{transform:scale(1.6);opacity:0}}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes shine{0%{left:-60%}60%,100%{left:130%}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes blink{50%{opacity:.35}}
+
+@media (max-width:980px){
+  .hero,.race-top,.steps{grid-template-columns:1fr}
+  .stage{height:420px;order:-1}
+  .stage img{width:min(380px,100%)}
+  .stage .glow{width:min(440px,90vw);height:min(440px,90vw)}
+  .podium{grid-template-columns:1fr}
+  .ranks{grid-template-columns:repeat(2,1fr)}
+  .steps .coins{max-width:360px;margin:0 auto}
+}
+@media (max-width:760px){
+  .nav .link,.codepill{display:none}
+  .brand b{font-size:24px}
+  .ranks{grid-template-columns:1fr}
+  .cta{padding:40px 24px}
+  .timer div{min-width:0;flex:1}
+  .promo{height:260px}
+  .promo .txt strong{font-size:38px}
+  .promo img{width:210px;right:-46px;bottom:-16px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<header class="hdr" id="hdr">
+  <div class="wrap">
+    <a href="#top" class="brand" aria-label="LIQD × MADA home"><b>LIQD</b><span>× MADA</span></a>
+    <div class="codepill"><strong>MADA</strong><button class="btn btn-sm" data-copy>Copy code</button></div>
+    <nav class="nav">
+      <a class="link" href="#race">Race</a>
+      <a class="link" href="#vip">VIP</a>
+      <a class="link" href="https://www.betmada.com/">BetMada</a>
+      <a class="btn btn-sm" data-ref href="#">JOIN LIQD</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap">
+    <div class="hero">
+      <div class="rv">
+        <div class="live"><i></i>LIVE · EXCLUSIVE TO CODE MADA</div>
+        <h1>$<span id="ticker">0</span><br>MONTHLY RACE</h1>
+        <p>Sign up on LIQD with code <b>MADA</b>. Every bet you place moves you up Mada's private leaderboard.</p>
+        <div class="actions">
+          <a class="btn btn-lg shimmer" data-ref href="#">COMPETE NOW</a>
+          <a class="btn btn-ghost" href="#race">VIEW LEADERBOARD</a>
+        </div>
+      </div>
+      <div class="stage" aria-hidden="true">
+        <div class="glow"></div>
+        <div class="ring"></div><div class="ring r2"></div>
+        <img src="assets/drop.webp" width="1254" height="1254" alt="" fetchpriority="high">
+      </div>
+    </div>
+  </div>
+
+  <div class="tape" aria-hidden="true"><div class="track" id="track"></div></div>
+
+  <section id="race">
+    <div class="wrap">
+      <div class="race-top">
+        <div class="rv">
+          <h2><span data-pool-text>$7,500</span> Monthly Race</h2>
+          <div class="live" style="margin-top:10px"><i></i>LIVE</div>
+          <p class="lead">Slots, live tables, Originals, sports — every eligible bet under code MADA counts. When the countdown hits zero, the top players get paid and the board resets.</p>
+          <div class="timer" role="timer" aria-label="Time left in this month's race">
+            <div class="card"><b id="t-d">00</b><small>DAYS</small></div>
+            <div class="card"><b id="t-h">00</b><small>HRS</small></div>
+            <div class="card"><b id="t-m">00</b><small>MIN</small></div>
+            <div class="card"><b id="t-s">00</b><small>SEC</small></div>
+          </div>
+        </div>
+        <div class="promo rv">
+          <div class="txt"><b>LIQD × MADA</b><strong data-pool-text>$7,500</strong><span>MONTHLY RACE</span><small>Join the race.</small></div>
+          <img src="assets/trophy.webp" width="1254" height="1254" alt="Blue glass trophy with an M emblem" loading="lazy">
+        </div>
+      </div>
+
+      <div class="podium" id="podium"></div>
+      <div class="card table" id="table" role="table" aria-label="Leaderboard places 4 and below"></div>
+      <p class="note" id="lb-note"></p>
+    </div>
+  </section>
+
+  <section id="vip">
+    <div class="wrap">
+      <div class="rv">
+        <h2>Your LIQD VIP journey</h2>
+        <p class="lead">Everyone starts at Water. Wager to rank up and unlock rakeback, reload, weekly and monthly bonuses on LIQD.</p>
+      </div>
+      <div class="ranks">
+        <div class="card rank rv"><b>Water</b><p>Where everyone starts</p><i style="background:radial-gradient(circle at 30% 30%,#fff,#9aa7b5 45%,#2b3138)"></i></div>
+        <div class="card rank rv"><b>Bronze</b><p>$5,000 wagered</p><i style="background:linear-gradient(135deg,#e0a477,#6b3f22)"></i></div>
+        <div class="card rank rv"><b>Silver</b><p>$35,000 wagered</p><i style="background:linear-gradient(135deg,#f0f2f5,#6c727a)"></i></div>
+        <div class="card rank rv"><b>Gold</b><p>$150,000 wagered</p><i style="background:linear-gradient(135deg,#f3d27a,#7a5a1c)"></i></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap steps">
+      <div>
+        <h2 class="rv">Three steps in.</h2>
+        <div class="step-list">
+          <div class="card step rv"><div class="n">1</div><div><h3>Join through Mada</h3><p>Use any button on this page — code MADA is applied through the link — or enter it at sign-up.</p></div></div>
+          <div class="card step rv"><div class="n">2</div><div><h3>Deposit in crypto</h3><p>LIQD takes 12 cryptocurrencies and keeps your balance in the coin you send.</p></div></div>
+          <div class="card step rv"><div class="n">3</div><div><h3>Climb the board</h3><p>Casino, Originals and sports wagers all count. The pool pays out every month.</p></div></div>
+        </div>
+      </div>
+      <img class="coins rv" src="assets/coins.webp" width="1254" height="1254" alt="Blue, silver and gold liquid coins" loading="lazy">
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="spot cta rv">
+        <div><h2>BUILT DIFFERENT.<br><span>JOIN WITH MADA.</span></h2><p>Takes a minute. Code MADA is added automatically through this link.</p></div>
+        <a class="btn btn-lg shimmer" data-ref href="#">CLAIM CODE MADA</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>liqd.vip · liqdvip.com · A BetMada partnership · 18+ only · Gamble responsibly</span>
+    <a href="https://www.betmada.com/">← Back to BetMada.com</a>
+  </div>
+</footer>
+
+<script>
+/* ============ EDIT ME ============ */
+const CONFIG = {
+  code: 'MADA',
+  referral: 'https://liqd.com/?invite=mada',
+  pool: 7500,                       // monthly prize pool in USD
+  // Prize per place, 1st first. Leave empty until Mada confirms the split.
+  prizes: [],                       // e.g. [3000, 1500, 1000, 600, 400, 300, 250, 200, 150, 100]
+  places: 10,                       // how many places the board shows
+  // Race end. null = end of the current month (UTC).
+  endsAt: null,                     // e.g. '2027-01-01T00:00:00Z'
+  // Leaderboard: paste rows here, or set apiUrl to a JSON endpoint returning
+  // [{ username: 'abc', wagered: 12345.67 }, ...] sorted high → low.
+  players: [],
+  apiUrl: null,
+  refreshMs: 60000
+};
+/* ================================= */
+
+const $ = s => document.querySelector(s);
+const usd = n => '$' + Number(n).toLocaleString('en-US', { maximumFractionDigits: 0 });
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+const mask = u => u.length <= 3 ? u[0] + '**' : u.slice(0, 2) + '*'.repeat(Math.min(4, u.length - 3)) + u.slice(-1);
+
+// referral links + pool text
+document.querySelectorAll('[data-ref]').forEach(a => { a.href = CONFIG.referral; a.rel = 'noopener'; });
+document.querySelectorAll('[data-pool-text]').forEach(el => el.textContent = usd(CONFIG.pool));
+
+// copy code
+document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(CONFIG.code); } catch (e) {}
+  const t = b.textContent; b.textContent = 'Copied ✓'; setTimeout(() => b.textContent = t, 1600);
+}));
+
+// sticky header
+const hdr = $('#hdr');
+const onScroll = () => hdr.classList.toggle('scrolled', scrollY > 10);
+addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+// hero ticker
+(function () {
+  const el = $('#ticker'), end = CONFIG.pool, dur = 1600, t0 = performance.now();
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { el.textContent = end.toLocaleString('en-US'); return; }
+  (function step(t) {
+    const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+    el.textContent = Math.round(end * e).toLocaleString('en-US');
+    if (k < 1) requestAnimationFrame(step);
+  })(t0);
+})();
+
+// marquee
+(function () {
+  const words = ['CODE ' + CONFIG.code, usd(CONFIG.pool) + ' MONTHLY', 'LIQD ORIGINALS', 'CASINO + SPORTS', '12 CRYPTOS', 'LIQD.VIP'];
+  const html = words.map(w => `<span>${esc(w)}<em>◆</em></span>`).join('');
+  $('#track').innerHTML = html + html + html + html;
+})();
+
+// countdown
+function raceEnd() {
+  if (CONFIG.endsAt) return new Date(CONFIG.endsAt);
+  const n = new Date(); return new Date(Date.UTC(n.getUTCFullYear(), n.getUTCMonth() + 1, 1));
+}
+(function tick() {
+  let s = Math.max(0, Math.floor((raceEnd() - Date.now()) / 1000));
+  const p = v => String(v).padStart(2, '0');
+  $('#t-d').textContent = p(Math.floor(s / 86400)); s %= 86400;
+  $('#t-h').textContent = p(Math.floor(s / 3600)); s %= 3600;
+  $('#t-m').textContent = p(Math.floor(s / 60));
+  $('#t-s').textContent = p(s % 60);
+  setTimeout(tick, 1000);
+})();
+
+// leaderboard
+const MEDAL = [['1ST', 'var(--gold)'], ['2ND', 'var(--silver)'], ['3RD', 'var(--bronze)']];
+function prizeFor(i) { return CONFIG.prizes[i] != null ? usd(CONFIG.prizes[i]) : 'TBA'; }
+function render(players) {
+  const rows = Array.from({ length: CONFIG.places }, (_, i) => players[i] || null);
+  $('#podium').innerHTML = rows.slice(0, 3).map((p, i) => `
+    <div class="spot rv in">
+      <div class="row"><span class="place" style="color:${MEDAL[i][1]}">${MEDAL[i][0]}</span>
+        <span class="orb" style="background:radial-gradient(circle at 32% 28%,#fff 0 6%,${MEDAL[i][1]} 40%,#111 100%)"></span></div>
+      <div class="name">${p ? esc(mask(p.username)) : 'Open spot'}</div>
+      <div class="wag">Wagered ${p ? usd(p.wagered) : '—'}</div>
+      <div class="prize">${prizeFor(i)}</div>
+    </div>`).join('');
+  $('#table').innerHTML = `<div class="trow head" role="row"><span>RANK</span><span>PLAYER</span><span>WAGERED</span><span>PRIZE</span></div>` +
+    rows.slice(3).map((p, j) => `<div class="trow" role="row"><span>#${j + 4}</span><span>${p ? esc(mask(p.username)) : '—'}</span><span>${p ? usd(p.wagered) : '—'}</span><span>${prizeFor(j + 3)}</span></div>`).join('');
+  $('#lb-note').textContent = players.length ? 'Usernames are partly hidden for privacy.' : 'The board fills up as players wager with code ' + CONFIG.code + '.';
+}
+async function loadBoard() {
+  if (!CONFIG.apiUrl) return render(CONFIG.players);
+  try {
+    const r = await fetch(CONFIG.apiUrl, { cache: 'no-store' });
+    const data = await r.json();
+    render(Array.isArray(data) ? data : (data.players || []));
+  } catch (e) { render(CONFIG.players); }
+}
+loadBoard();
+if (CONFIG.apiUrl) setInterval(loadBoard, CONFIG.refreshMs);
+
+// reveal on scroll
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+document.querySelectorAll('.rv:not(.in)').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
