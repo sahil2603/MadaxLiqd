@@ -426,3 +426,100 @@ if (/^https?:$/.test(location.protocol) && clean(location.pathname) !== location
     setTimeout(() => { location.href = url.href; }, 680);
   });
 })();
+
+/* ================= liquid floor: reflection + droplet ripples under the MADA wordmark ================= */
+(function () {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function pool(stage) {
+    const img = stage.querySelector('.pool-src'), cv = stage.querySelector('.pool-cv');
+    if (!img || !cv) return;
+    const ctx = cv.getContext('2d'), off = document.createElement('canvas'), octx = off.getContext('2d');
+    const rc = document.createElement('canvas'), rctx = rc.getContext('2d');
+    const surfFrac = parseFloat(stage.dataset.surface || '');   // optional fixed surface (fraction of stage height)
+    let W = 0, H = 0, dpr = 1, ready = false, vis = true, drops = [], rips = [], src = null, outImg = null, nextDrop = 0, last = 0, t0 = performance.now();
+        const size = () => {
+      const r = stage.getBoundingClientRect(); dpr = Math.min(2, devicePixelRatio || 1);
+      W = r.width; H = r.height; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+      const ir = img.getBoundingClientRect();
+      if (img.naturalWidth && ir.width) {           // flipped copy of the wordmark at display size
+        off.width = Math.round(ir.width * dpr); off.height = Math.round(ir.height * dpr);
+        octx.setTransform(1, 0, 0, -1, 0, off.height); octx.clearRect(0, 0, off.width, off.height);
+        octx.drawImage(img, 0, 0, off.width, off.height); src = null; ready = true;
+      }
+    };
+    const geom = () => {
+      const s = stage.getBoundingClientRect(), r = img.getBoundingClientRect();
+      const left = r.left - s.left, top = r.top - s.top, w = r.width, h = r.height, bottom = top + h;
+      const surf = isFinite(surfFrac) ? H * surfFrac : bottom + 4;
+      return { left, top, w, h, bottom, surf };
+    };
+    function frame(now) {
+      if (!vis) return;
+      requestAnimationFrame(frame);
+      if (now - last < 32) return; last = now;
+      if (!ready) { size(); if (!ready) return; }
+      const t = (now - t0) / 1000, g = geom(), reflH = Math.min(H - g.surf - 2, g.h * 0.75);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+      if (reflH <= 4 || g.w < 10) return;
+      // droplets fall onto the surface
+      if (!reduce && now > nextDrop && stage.dataset.drops !== 'off') {
+        drops.push({ x: g.left + g.w * (0.08 + Math.random() * 0.84), y: Math.max(0, g.top - 30), vy: 0 });
+        nextDrop = now + 1200 + Math.random() * 1600;
+      }
+      drops = drops.filter(d => {
+        d.vy += 0.9; d.y += d.vy;
+        if (d.y >= g.surf) { rips.push({ x: d.x, t: 0 }); return false; }
+        const gr = ctx.createRadialGradient(d.x - 1.5, d.y - 2, 0.5, d.x, d.y, 5);
+        gr.addColorStop(0, '#e3ecff'); gr.addColorStop(0.5, '#5b86ff'); gr.addColorStop(1, 'rgba(19,80,247,0)');
+        ctx.fillStyle = gr; ctx.beginPath(); ctx.ellipse(d.x, d.y, 3.2, 4.6, 0, 0, 7); ctx.fill();
+        return true;
+      });
+      rips.forEach(r => r.t += 0.032); rips = rips.filter(r => r.t < 2.4);
+      // reflection: per-pixel displacement (gentle swell + ripple rings), fade + blue tint baked in
+      const sc = Math.min(dpr, 1.5), RW = Math.max(1, Math.round(g.w * sc)), RH = Math.max(1, Math.round(reflH * sc));
+      if (!src || src.width !== Math.round(g.w * sc)) {
+        const tc = document.createElement('canvas'); tc.width = RW; tc.height = Math.max(1, Math.round(g.h * sc));
+        const tx = tc.getContext('2d'); tx.drawImage(off, 0, 0, tc.width, tc.height);
+        src = tx.getImageData(0, 0, tc.width, tc.height);
+      }
+      if (rc.width !== RW || rc.height !== RH) { rc.width = RW; rc.height = RH; outImg = null; }
+      if (!outImg) outImg = rctx.createImageData(RW, RH);
+      const sd = src.data, od = outImg.data, SW = src.width, SH = src.height, sub = (g.bottom - g.surf) * sc;
+      const rr = rips.map(r => ({ x: (r.x - g.left) * sc, R: r.t * 110 * sc, a: (1 - r.t / 2.4) * 6 * sc }));
+      for (let y = 0; y < RH; y++) {
+        const depth = y / RH, fade = 0.55 * (1 - depth) * (1 - depth * 0.3), amp = (1 + 3 * depth) * sc;
+        const ph = y * 0.11 / sc + t * 1.9, ey = y / 0.22;
+        for (let x = 0; x < RW; x++) {
+          let dx = Math.sin(ph + x * 0.013 / sc) * amp, dy = 0;
+          for (let i = 0; i < rr.length; i++) {
+            const r = rr[i], ex = x - r.x, d = Math.sqrt(ex * ex + ey * ey) || 1, k = d - r.R;
+            if (k > -40 * sc && k < 40 * sc) { const w = Math.cos(k * 0.22 / sc) * Math.exp(-k * k / (500 * sc * sc)) * r.a; dx += ex / d * w; dy += ey / d * w * 0.3; }
+          }
+          const sx = (x + dx) | 0, sy = (sub + y * 1.2 + dy) | 0, o = (y * RW + x) << 2;
+          if (sx < 0 || sx >= SW || sy < 0 || sy >= SH) { od[o + 3] = 0; continue; }
+          const p = (sy * SW + sx) << 2;
+          od[o] = sd[p] * 0.7 + 6; od[o + 1] = sd[p + 1] * 0.7 + 25; od[o + 2] = sd[p + 2] * 0.7 + 78; od[o + 3] = sd[p + 3] * fade;
+        }
+      }
+      rctx.putImageData(outImg, 0, 0);
+      ctx.imageSmoothingEnabled = true; ctx.drawImage(rc, g.left, g.surf, g.w, reflH);
+      // surface line + ripple rings
+      const lg = ctx.createLinearGradient(g.left - 60, 0, g.left + g.w + 60, 0);
+      lg.addColorStop(0, 'rgba(143,176,255,0)'); lg.addColorStop(0.5, 'rgba(190,210,255,.8)'); lg.addColorStop(1, 'rgba(143,176,255,0)');
+      ctx.fillStyle = lg; ctx.fillRect(g.left - 60, g.surf - 1, g.w + 120, 1.5);
+      for (const r of rips) {
+        const rad = r.t * 110, a = (1 - r.t / 2.4) * 0.7;
+        ctx.strokeStyle = `rgba(160,190,255,${a.toFixed(3)})`; ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.ellipse(r.x, g.surf + 2, rad, rad * 0.22, 0, 0, 7); ctx.stroke();
+      }
+      if (reduce) vis = false;   // one still frame only
+    }
+    const start = () => { vis = true; requestAnimationFrame(frame); };
+    if (img.complete && img.naturalWidth) size(); else img.addEventListener('load', size, { once: true });
+    addEventListener('resize', () => { ready = false; });
+    new IntersectionObserver(es => { const v = es[0].isIntersecting; if (v && !vis) start(); vis = v; }, { rootMargin: '100px' }).observe(stage);
+    start();
+  }
+  window.__pool = pool;
+  document.querySelectorAll('.pool').forEach(pool);
+})();
