@@ -3,7 +3,7 @@ const CONFIG = {
   code: 'MADA',
   referral: 'https://liqd.com/?invite=mada',
   pool: 7500,                 // monthly prize pool in USD
-  prizes: [],                 // prize per place, 1st first, e.g. [3000,1500,1000,600,400,300,250,200,150,100]
+  prizes: [2200,1500,1100,800,600,450,350,250,150,100],                 // prize per place, 1st first, e.g. [3000,1500,1000,600,400,300,250,200,150,100]
   places: 10,                 // places shown on the board
   endsAt: null,               // null = end of current month (UTC), or '2027-01-01T00:00:00Z'
   players: [],                // [{ username:'abc', wagered:12345 }, ...]
