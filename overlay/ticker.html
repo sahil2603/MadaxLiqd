@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>MADA x Dooble — Social Ticker</title>
+<link rel="stylesheet" href="overlay.css">
+<style>
+html,body{width:100vw;height:100vh}
+body{display:flex;align-items:center;padding:0 8px}
+.ticker{width:100%}
+</style>
+</head>
+<body>
+<div class="ticker glass" id="tk"></div>
+<script src="ticker.js"></script>
+<script>mountTicker(document.getElementById('tk'));</script>
+</body>
+</html>

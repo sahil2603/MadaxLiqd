@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>MADA x Dooble — Main Overlay</title>
+<link rel="stylesheet" href="overlay.css">
+<style>
+html,body{width:1920px;height:1080px}
+/* corner brackets */
+.cn{position:absolute;width:56px;height:56px;border:3px solid rgba(176,112,255,.85);filter:drop-shadow(0 0 8px rgba(155,77,255,.8))}
+.cn.tl{left:18px;top:18px;border-right:0;border-bottom:0;border-top-left-radius:14px}
+.cn.tr{right:18px;top:18px;border-left:0;border-bottom:0;border-top-right-radius:14px}
+.cn.bl{left:18px;bottom:18px;border-right:0;border-top:0;border-bottom-left-radius:14px}
+.cn.br{right:18px;bottom:18px;border-left:0;border-top:0;border-bottom-right-radius:14px}
+/* top-left event tag */
+.event{position:absolute;left:44px;top:40px;display:flex;align-items:center;gap:20px;padding:12px 26px 12px 14px;border-radius:999px}
+.av{position:relative;width:64px;height:64px;flex:none}
+.av img{width:64px;height:64px;border-radius:50%;display:block}
+.ev-t{font-weight:900;font-size:26px;letter-spacing:.04em;line-height:1;text-transform:uppercase}
+.ev-s{margin-top:6px;font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:14px;letter-spacing:.2em;color:var(--pl);display:flex;align-items:center;gap:10px}
+.live{display:inline-flex;align-items:center;gap:7px;color:#fff;background:#E5183A;padding:3px 9px 3px 8px;border-radius:6px;font-size:12px;letter-spacing:.16em}
+.live::before{content:"";width:7px;height:7px;border-radius:50%;background:#fff;animation:blink 1.4s ease-in-out infinite}
+@keyframes blink{50%{opacity:.25}}
+/* bottom row */
+.row{position:absolute;left:44px;right:44px;bottom:40px;display:flex;align-items:flex-end;justify-content:space-between;gap:20px}
+.lock{position:relative;height:72px;display:flex;align-items:center;gap:16px;padding:0 24px;border-radius:18px}
+.lock .mada{height:30px;display:block;filter:drop-shadow(0 2px 6px rgba(0,0,0,.6))}
+.lock .x{font-size:22px;color:var(--pl);font-weight:500}
+.lock .dicon{height:38px;display:block}
+.lock .dtext{height:26px;display:block;margin-left:-6px}
+.row .ticker{width:500px}
+.code{position:relative;height:72px;display:flex;align-items:center;gap:16px;padding:0 10px 0 22px;border-radius:18px;overflow:hidden}
+.code .lbl{font-family:'Chakra Petch',sans-serif;font-weight:700;font-size:13px;letter-spacing:.24em;color:var(--pl);line-height:1.25}
+.code .val{font-weight:900;font-size:40px;letter-spacing:.06em;line-height:1;background:linear-gradient(180deg,#fff 0%,#E9DDFF 45%,#9E8BC4 55%,#fff 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.code .on{display:flex;align-items:center;gap:8px;height:52px;padding:0 16px 0 10px;border-radius:12px;background:linear-gradient(135deg,#7B5CFF,#5B3BE0);font-weight:800;font-size:18px;box-shadow:0 0 22px rgba(123,92,255,.55)}
+.code .on img{height:30px}
+.code::after{content:"";position:absolute;top:0;bottom:0;width:90px;left:-120px;background:linear-gradient(100deg,transparent,rgba(255,255,255,.22),transparent);animation:shine 6s ease-in-out infinite}
+@keyframes shine{0%,70%{transform:translateX(0)}100%{transform:translateX(560px)}}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<div class="cn tl"></div><div class="cn tr"></div><div class="cn bl"></div><div class="cn br"></div>
+
+<div class="event glass" id="event">
+  <div class="av"><img src="assets/mada_avatar.webp" alt="MADA"><i class="ring r3"></i><i class="ring r1"></i><i class="ring r2"></i></div>
+  <div><div class="ev-t" id="title">MADA'S MARATHON</div><div class="ev-s"><span class="live">LIVE</span>KICK.COM/BADMADA</div></div>
+</div>
+
+<div class="row">
+  <div class="lock glass"><img class="mada" src="assets/mada_chrome.webp" alt="MADA"><span class="x">×</span><img class="dicon" src="assets/dooble_icon.webp" alt=""><img class="dtext" src="assets/dooble_text_white.webp" alt="Dooble"><span class="sweep"></span></div>
+  <div class="ticker glass" id="tk"></div>
+  <div class="code glass"><div class="lbl">USE<br>CODE</div><div class="val" id="code">MADA</div><div class="on">ON <img src="assets/dooble_icon.webp" alt="">DOOBLE</div></div>
+</div>
+
+<script src="ticker.js"></script>
+<script>
+const Q=new URLSearchParams(location.search);
+if(Q.get('title')==='off') document.getElementById('event').classList.add('hide');
+else if(Q.get('title')) document.getElementById('title').textContent=Q.get('title');
+if(Q.get('code')) document.getElementById('code').textContent=Q.get('code').toUpperCase();
+if(Q.get('corners')!=='on') document.querySelectorAll('.cn').forEach(e=>e.classList.add('hide'));
+mountTicker(document.getElementById('tk'));
+</script>
+</body>
+</html>

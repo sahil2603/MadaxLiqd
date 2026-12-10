@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>MADA x Dooble — Webcam Frame</title>
+<link rel="stylesheet" href="overlay.css">
+<style>
+html,body{width:100vw;height:100vh}
+@property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
+.frame{position:absolute;inset:14px;border-radius:26px}
+/* animated neon border, transparent middle for the camera */
+.frame::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:5px;background:conic-gradient(from var(--a),#5B2ED6,#9B4DFF,#F1E2FF,#9B4DFF,#5B2ED6 40%,#2A1060 55%,#5B2ED6 70%,#B57BFF,#5B2ED6);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:rot 5s linear infinite}
+.frame::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 28px rgba(155,77,255,.55),inset 0 0 22px rgba(155,77,255,.45);pointer-events:none}
+@keyframes rot{to{--a:360deg}}
+.tick{position:absolute;width:26px;height:26px;border:3px solid #F1E2FF;filter:drop-shadow(0 0 6px #9B4DFF)}
+.tick.tl{left:0;top:0;border-right:0;border-bottom:0;border-top-left-radius:26px}
+.tick.tr{right:0;top:0;border-left:0;border-bottom:0;border-top-right-radius:26px}
+.tick.bl{left:0;bottom:0;border-right:0;border-top:0;border-bottom-left-radius:26px}
+.tick.br{right:0;bottom:0;border-left:0;border-top:0;border-bottom-right-radius:26px}
+.rec{position:absolute;top:18px;right:20px;display:flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;font-family:'Chakra Petch',sans-serif;font-weight:700;font-size:13px;letter-spacing:.2em}
+.rec::before{content:"";width:9px;height:9px;border-radius:50%;background:#FF2D55;box-shadow:0 0 10px #FF2D55;animation:blink 1.4s ease-in-out infinite}
+@keyframes blink{50%{opacity:.2}}
+.plate{position:absolute;left:20px;bottom:18px;display:flex;align-items:center;gap:14px;padding:8px 20px 8px 8px;border-radius:999px}
+.plate .av{position:relative;width:46px;height:46px;flex:none}
+.plate .av img{width:46px;height:46px;border-radius:50%;display:block}
+.plate .mada{height:24px;display:block}
+.plate .sub{font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:11px;letter-spacing:.22em;color:var(--pl);margin-top:4px}
+</style>
+</head>
+<body>
+<div class="frame">
+  <i class="tick tl"></i><i class="tick tr"></i><i class="tick bl"></i><i class="tick br"></i>
+  <div class="rec glass">LIVE</div>
+  <div class="plate glass">
+    <div class="av"><img src="assets/mada_avatar.webp" alt="MADA"><i class="ring r3"></i><i class="ring r1"></i></div>
+    <div><img class="mada" src="assets/mada_chrome.webp" alt="MADA"><div class="sub">KICK.COM/BADMADA</div></div>
+  </div>
+</div>
+</body>
+</html>

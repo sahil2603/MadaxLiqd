@@ -1,0 +1,37 @@
+@import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Outfit:wght@500;600;700;800;900&display=swap');
+:root{--p:#9B4DFF;--p2:#7B5CFF;--pl:#D9B8FF;--ink:#0B0614;--glass:rgba(11,6,20,.82);--line:rgba(176,112,255,.5)}
+*{box-sizing:border-box}
+html,body{margin:0;background:transparent;overflow:hidden;font-family:Outfit,system-ui,sans-serif;color:#fff;-webkit-font-smoothing:antialiased}
+.glass{background:var(--glass);border:1px solid var(--line);box-shadow:0 0 0 1px rgba(0,0,0,.5),0 10px 30px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.08);backdrop-filter:blur(8px)}
+/* neon sweep line along the bottom edge of a panel */
+.sweep{position:absolute;left:14px;right:14px;bottom:-1px;height:2px;overflow:hidden;border-radius:2px;background:rgba(155,77,255,.25)}
+.sweep::after{content:"";position:absolute;inset:0;width:35%;background:linear-gradient(90deg,transparent,#E2C6FF,var(--p),transparent);animation:sweep 3.6s ease-in-out infinite}
+@keyframes sweep{0%{transform:translateX(-110%)}100%{transform:translateX(320%)}}
+
+/* ---------- ticker ---------- */
+.ticker{--tc:#fff;position:relative;display:flex;align-items:center;gap:16px;height:72px;padding:0 22px 0 12px;border-radius:18px;overflow:hidden}
+.tk-ico{flex:none;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;color:var(--tc);background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.16),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.14);transition:color .4s}
+.tk-ico svg{width:26px;height:26px}
+.tk-ico img{width:32px;height:32px;object-fit:contain}
+.tk-ico.pop{animation:pop .6s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{0%{transform:scale(.4) rotate(-25deg);opacity:0}100%{transform:none;opacity:1}}
+.tk-txt{position:relative;flex:1;height:52px;overflow:hidden;min-width:0}
+.tk-slot{position:absolute;inset:0}
+.tk-line{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:1px;white-space:nowrap}
+.tk-line.in{animation:lin .65s cubic-bezier(.2,.9,.2,1) both}
+.tk-line.out{animation:lout .55s cubic-bezier(.6,0,.8,.4) both}
+@keyframes lin{from{transform:translateY(100%);opacity:0;filter:blur(4px)}to{transform:none;opacity:1;filter:none}}
+@keyframes lout{to{transform:translateY(-100%);opacity:0}}
+.tk-label{font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:13px;letter-spacing:.22em;color:var(--pl)}
+.tk-handle{font-weight:800;font-size:26px;letter-spacing:.01em;line-height:1.05;color:#fff;text-shadow:0 0 18px color-mix(in srgb,var(--tc) 45%,transparent)}
+.tk-bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.06)}
+.tk-bar i{display:block;height:100%;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,var(--p),var(--tc))}
+
+/* ---------- HUD ring (echoes the logo intro) ---------- */
+.ring{position:absolute;border-radius:50%;pointer-events:none}
+.ring.r1{inset:-7px;border:2px solid transparent;border-top-color:var(--p);border-right-color:var(--p);animation:spin 6s linear infinite;filter:drop-shadow(0 0 6px var(--p))}
+.ring.r2{inset:-13px;border:2px dashed rgba(200,160,255,.45);animation:spin 18s linear infinite reverse}
+.ring.r3{inset:-2px;border:2px solid rgba(155,77,255,.7)}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
