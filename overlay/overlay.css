@@ -123,3 +123,6 @@ html,body{margin:0;background:transparent;overflow:hidden;font-family:Outfit,sys
 @keyframes sfboot{0%{clip-path:inset(-40px 50% -40px 50%);opacity:0}30%{opacity:1}99%{clip-path:inset(-40px -40px -40px -40px)}100%{clip-path:none}}
 
 .val,#pcode,.v{white-space:nowrap;flex:none}
+
+/* progress line under the ticker removed (Mada found it distracting) */
+.tk-bar{display:none!important}
