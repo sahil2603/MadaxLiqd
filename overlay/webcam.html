@@ -4,14 +4,15 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex">
 <title>MADA x Dooble — Webcam Frame</title>
-<link rel="stylesheet" href="overlay.css?v=3">
+<link rel="stylesheet" href="overlay.css?v=4">
 <style>
 html,body{width:100vw;height:100vh}
 .frame{position:absolute;inset:16px;border-radius:28px}
 .frame::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:5px;background:conic-gradient(from var(--a),#4A22B8,#9B4DFF,#FFFFFF,#9B4DFF,#4A22B8 30%,#24104F 50%,#4A22B8 65%,#C08BFF 80%,#4A22B8);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:rot 6s linear infinite}
-.frame::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 34px rgba(155,77,255,.6),inset 0 0 26px rgba(155,77,255,.5);pointer-events:none}
+.frame::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 34px rgba(155,77,255,.6),inset 0 0 26px rgba(155,77,255,.5);pointer-events:none;animation:pulse 4s ease-in-out infinite}
+@keyframes pulse{0%,70%,100%{box-shadow:0 0 34px rgba(155,77,255,.6),inset 0 0 26px rgba(155,77,255,.5)}80%{box-shadow:0 0 70px rgba(200,150,255,.95),inset 0 0 50px rgba(190,140,255,.85)}}
 /* spinning HUD arcs on two corners */
-.arc{position:absolute;width:96px;height:96px;border-radius:50%;pointer-events:none}
+.arc{overflow:visible;position:absolute;width:96px;height:96px;border-radius:50%;pointer-events:none}
 .arc.tl{left:-14px;top:-14px}.arc.br{right:-14px;bottom:-14px}
 .arc i{position:absolute;inset:0;border-radius:50%;border:3px solid transparent}
 .arc i:nth-child(1){border-top-color:#E9D6FF;border-left-color:rgba(155,77,255,.7);animation:spin 4s linear infinite;filter:drop-shadow(0 0 6px #9B4DFF)}
@@ -33,15 +34,21 @@ html,body{width:100vw;height:100vh}
 </style>
 </head>
 <body>
-<div class="frame">
+<div class="frame boot">
   <span class="glint"></span>
   <div class="arc tl"><i></i><i></i><i></i></div>
   <div class="arc br"><i></i><i></i><i></i></div>
   <div class="rec glass"><span>LIVE</span></div>
   <div class="plate glass slow">
     <div class="av"><img src="assets/mada_avatar.webp" alt="MADA"><i class="hud c"></i><i class="hud a"></i></div>
-    <div><img class="mada" src="assets/mada_chrome.webp" alt="MADA"><div class="sub">PLAYING ON <img src="assets/dooble_icon.webp" alt=""> DOOBLE · CODE MADA</div></div>
+    <div><span class="gimg" style="--m:url(assets/mada_chrome.webp)"><img class="mada" src="assets/mada_chrome.webp" alt="MADA"></span><div class="sub">PLAYING ON <img src="assets/dooble_icon.webp" alt=""> DOOBLE · CODE MADA</div></div>
   </div>
 </div>
+<script src="ticker.js?v=4"></script>
+<script>
+// sparks off the HUD corners every few seconds
+const arcs=document.querySelectorAll('.arc'); let k=0;
+setInterval(()=>{fx.burst(arcs[k++%2],10);},4000);
+</script>
 </body>
 </html>

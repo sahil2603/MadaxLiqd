@@ -39,3 +39,22 @@
     show(); setInterval(show, HOLD);
   };
 })();
+
+/* ---- shared motion helpers ---- */
+window.fx = {
+  // wrap each letter so it can be animated one by one
+  split(el, cls) {
+    const t = el.textContent; el.textContent = '';
+    [...t].forEach((ch, i) => { const s = document.createElement('span'); s.className = cls; s.style.setProperty('--i', i); s.textContent = ch === ' ' ? ' ' : ch; el.appendChild(s); });
+  },
+  // shockwave + sparks from the centre of an element
+  burst(host, n) {
+    n = n || 18;
+    const sh = document.createElement('i'); sh.className = 'shock'; host.appendChild(sh); setTimeout(() => sh.remove(), 1000);
+    for (let i = 0; i < n; i++) { const s = document.createElement('i'); s.className = 'spark'; s.style.setProperty('--r', (360 / n * i + Math.random() * 12) + 'deg'); s.style.setProperty('--d', (120 + Math.random() * 160) + 'px'); host.appendChild(s); setTimeout(() => s.remove(), 1000); }
+  },
+  // ambient particles rising from an element
+  motes(host, n) {
+    for (let i = 0; i < n; i++) { const m = document.createElement('i'); m.className = 'mote'; m.style.left = (Math.random() * 100) + '%'; m.style.setProperty('--t', (4 + Math.random() * 4) + 's'); m.style.setProperty('--dl', (-Math.random() * 8) + 's'); m.style.setProperty('--x', ((Math.random() - .5) * 60) + 'px'); host.appendChild(m); }
+  }
+};
