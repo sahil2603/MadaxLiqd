@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex">
 <title>MADA x Dooble — Webcam Frame</title>
-<link rel="stylesheet" href="overlay.css?v=9">
+<link rel="stylesheet" href="overlay.css?v=10">
 <style>
 html,body{width:100vw;height:100vh}
 .frame{position:absolute;inset:16px;border-radius:28px}
@@ -31,6 +31,12 @@ html,body{width:100vw;height:100vh}
 .plate .mada{height:25px;display:block}
 .plate .sub{display:flex;align-items:center;gap:6px;margin-top:5px;font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:11px;letter-spacing:.2em;color:var(--pl)}
 .plate .sub img{height:14px}
+
+:root{--k:1}
+.plate{transform:scale(var(--k));transform-origin:left bottom}
+.rec{transform:scale(var(--k));transform-origin:right top}
+.arc.tl{transform:scale(var(--k));transform-origin:left top}
+.arc.br{transform:scale(var(--k));transform-origin:right bottom}
 </style>
 </head>
 <body>
@@ -44,8 +50,10 @@ html,body{width:100vw;height:100vh}
     <div><span class="gimg" style="--m:url(assets/mada_chrome.webp)"><img class="mada" src="assets/mada_chrome.webp" alt="MADA"></span><div class="sub">PLAYING ON <img src="assets/dooble_icon.webp" alt=""> DOOBLE · CODE MADA</div></div>
   </div>
 </div>
-<script src="ticker.js?v=9"></script>
+<script src="ticker.js?v=10"></script>
 <script>
+// UI elements scale with the frame size (designed for 640x360)
+const fitCam=()=>{const k=Math.max(.45,Math.min(1.8,Math.min(innerWidth/640,innerHeight/360)));document.documentElement.style.setProperty('--k',k.toFixed(3));};fitCam();addEventListener('resize',fitCam);
 // sparks off the HUD corners every few seconds
 const arcs=document.querySelectorAll('.arc'); let k=0;
 setInterval(()=>{fx.burst(arcs[k++%2],10);},4000);
