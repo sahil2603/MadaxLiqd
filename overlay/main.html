@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex">
 <title>MADA x Dooble — Main Overlay</title>
-<link rel="stylesheet" href="overlay.css?v=8">
+<link rel="stylesheet" href="overlay.css?v=9">
 <style>
 html,body{width:1920px;height:1080px}
 /* top-left event card */
@@ -76,7 +76,7 @@ html,body{width:1920px;height:1080px}
   <div class="code glass boot" style="animation-delay:.55s"><div class="lbl" style="font-size:13px;line-height:1.3">USE<br>CODE</div><div class="val" id="code">MADA</div><div class="on">ON <img src="assets/dooble_icon.webp" alt="">DOOBLE</div><span class="shine"></span></div>
 </div>
 
-<script src="ticker.js?v=8"></script>
+<script src="ticker.js?v=9"></script>
 <script>
 const Q=new URLSearchParams(location.search);
 const code=(Q.get('code')||'MADA').toUpperCase();
@@ -97,6 +97,7 @@ const every=Q.get('promo')==='off'?0:(+Q.get('promo')||150);
 const promo=document.getElementById('promo'), pt=document.getElementById('ptimer'), SHOW=14000;
 function pop(){promo.classList.add('show'); setTimeout(()=>fx.burst(promo,24),180); pt.style.transition='none'; pt.style.transform='scaleX(1)'; void pt.offsetWidth; pt.style.transition='transform '+SHOW+'ms linear'; pt.style.transform='scaleX(0)'; setTimeout(()=>promo.classList.remove('show'),SHOW);}
 if(every){setTimeout(pop,Q.get('demo')?1500:20000); setInterval(pop,every*1000);}
+fit1080();
 </script>
 </body>
 </html>

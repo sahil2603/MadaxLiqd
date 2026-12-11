@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex">
 <title>MADA x Dooble — Scenes</title>
-<link rel="stylesheet" href="overlay.css?v=8">
+<link rel="stylesheet" href="overlay.css?v=9">
 <style>
 body{width:1920px;height:1080px;background:transparent}
 html{min-height:100%;background:radial-gradient(50% 60% at 30% 50%,rgba(123,45,230,.38),rgba(123,45,230,0) 70%),radial-gradient(40% 50% at 85% 10%,rgba(91,59,224,.25),rgba(91,59,224,0) 70%),#06030D}
@@ -64,7 +64,7 @@ html{min-height:100%;background:radial-gradient(50% 60% at 30% 50%,rgba(123,45,2
 </div>
 <div class="foot"><img src="assets/mada_chrome.webp" alt="MADA"><span>×</span><img src="assets/dooble_icon.webp" alt=""><span>18+ ONLY · PLAY RESPONSIBLY</span></div>
 
-<script src="ticker.js?v=8"></script>
+<script src="ticker.js?v=9"></script>
 <script>
 const Q=new URLSearchParams(location.search), s=(Q.get('s')||'starting').toLowerCase();
 if(Q.get('frame')==='off') document.getElementById('sf').classList.add('hide');
@@ -84,6 +84,7 @@ if(s==='ending'||!end) document.getElementById('countWrap').classList.add('hide'
 else{const tick=()=>{const d=Math.max(0,end-Date.now()),m=Math.floor(d/60000),sec=Math.floor(d/1000)%60;const v=d?String(m).padStart(2,'0')+':'+String(sec).padStart(2,'0'):'ANY SECOND'; if(t.textContent!==v){t.textContent=v; t.classList.remove('tickpop'); void t.offsetWidth; t.classList.add('tickpop');}};tick();setInterval(tick,500);}
 // floating particles
 const D=document.getElementById('dots');for(let i=0;i<26;i++){const e=document.createElement('i');e.className='dot';e.style.left=(Math.random()*100)+'%';e.style.top=(55+Math.random()*50)+'%';e.style.animationDelay=(-Math.random()*9)+'s';e.style.animationDuration=(7+Math.random()*6)+'s';D.appendChild(e);}
+fit1080();
 </script>
 </body>
 </html>

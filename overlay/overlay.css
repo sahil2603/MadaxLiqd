@@ -121,3 +121,5 @@ html,body{margin:0;background:transparent;overflow:hidden;font-family:Outfit,sys
 .sf .t.left i:nth-child(2),.sf .t.right i:nth-child(2){height:50px;background:#fff}
 .sf.boot{animation:sfboot 1.4s cubic-bezier(.2,.9,.2,1) both}
 @keyframes sfboot{0%{clip-path:inset(-40px 50% -40px 50%);opacity:0}30%{opacity:1}99%{clip-path:inset(-40px -40px -40px -40px)}100%{clip-path:none}}
+
+.val,#pcode,.v{white-space:nowrap;flex:none}

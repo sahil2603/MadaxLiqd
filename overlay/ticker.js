@@ -45,7 +45,7 @@ window.fx = {
   // wrap each letter so it can be animated one by one
   split(el, cls, inner) {
     const t = el.textContent; el.textContent = '';
-    [...t].forEach((ch, i) => { if (ch === ' ') { el.appendChild(document.createTextNode(' ')); return; } const s = document.createElement('span'); s.className = cls; s.style.setProperty('--i', i); if (inner) { const n = document.createElement('span'); n.className = inner; n.textContent = ch; s.appendChild(n); } else s.textContent = ch; el.appendChild(s); });
+    let word = null; [...t].forEach((ch, i) => { if (ch === ' ') { el.appendChild(document.createTextNode(' ')); word = null; return; } if (!word) { word = document.createElement('span'); word.style.whiteSpace = 'nowrap'; word.style.display = 'inline-block'; el.appendChild(word); } const s = document.createElement('span'); s.className = cls; s.style.setProperty('--i', i); if (inner) { const n = document.createElement('span'); n.className = inner; n.textContent = ch; s.appendChild(n); } else s.textContent = ch; word.appendChild(s); });
   },
   // shockwave + sparks from the centre of an element
   burst(host, n) {
@@ -57,4 +57,10 @@ window.fx = {
   motes(host, n) {
     for (let i = 0; i < n; i++) { const m = document.createElement('i'); m.className = 'mote'; m.style.left = (Math.random() * 100) + '%'; m.style.setProperty('--t', (4 + Math.random() * 4) + 's'); m.style.setProperty('--dl', (-Math.random() * 8) + 's'); m.style.setProperty('--x', ((Math.random() - .5) * 60) + 'px'); host.appendChild(m); }
   }
+};
+
+/* scale a fixed 1920x1080 layout to whatever size the browser source / window is */
+window.fit1080 = function () {
+  const go = () => { const k = Math.min(innerWidth / 1920, innerHeight / 1080); document.body.style.transformOrigin = '0 0'; document.body.style.transform = Math.abs(k - 1) < 0.001 ? '' : 'scale(' + k + ')'; };
+  go(); addEventListener('resize', go);
 };
