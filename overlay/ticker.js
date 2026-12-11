@@ -45,7 +45,7 @@ window.fx = {
   // wrap each letter so it can be animated one by one
   split(el, cls) {
     const t = el.textContent; el.textContent = '';
-    [...t].forEach((ch, i) => { const s = document.createElement('span'); s.className = cls; s.style.setProperty('--i', i); s.textContent = ch === ' ' ? ' ' : ch; el.appendChild(s); });
+    [...t].forEach((ch, i) => { if (ch === ' ') { el.appendChild(document.createTextNode(' ')); return; } const s = document.createElement('span'); s.className = cls; s.style.setProperty('--i', i); s.textContent = ch; el.appendChild(s); });
   },
   // shockwave + sparks from the centre of an element
   burst(host, n) {
