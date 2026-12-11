@@ -62,7 +62,7 @@ html,body{width:1920px;height:1080px}
 </head>
 <body>
 <div class="sf boot" id="sf"><i class="k tl"></i><i class="k tr"></i><i class="k br"></i><i class="k bl"></i><span class="t top"><i></i><i></i><i></i><i></i><i></i></span><span class="t left"><i></i><i></i><i></i></span><span class="t right"><i></i><i></i><i></i></span></div>
-<div class="event glass slow boot" id="event">
+<div class="event glass slow boot hide" id="event">
   <div class="av"><img src="assets/mada_avatar.webp" alt="MADA"><i class="hud c"></i><i class="hud a"></i><i class="hud b"></i></div>
   <div>
     <div class="ev-t chrome" id="title">MADA'S MARATHON</div>
@@ -99,7 +99,7 @@ const code=(Q.get('code')||'MADA').toUpperCase();
 const cEl=document.getElementById('code'), pEl=document.getElementById('pcode'); cEl.textContent=code; pEl.textContent=code; fx.split(cEl,'wv','chrome'); fx.split(pEl,'drop','chrome'); fx.motes(document.getElementById('motes'),22);
 if(Q.get('frame')==='off') document.getElementById('sf').classList.add('hide');
 if(Q.get('title')==='off') document.getElementById('event').classList.add('hide');
-else if(Q.get('title')) document.getElementById('title').textContent=Q.get('title');
+else if(Q.get('title')){document.getElementById('title').textContent=Q.get('title');document.getElementById('event').classList.remove('hide');}
 // guests line (default = marathon guests); ?guests=off hides it
 const g=Q.get('guests')===null?'FRAIZER,JARVIS,NIKAN,FRIDA??':Q.get('guests');
 const s1=document.getElementById('s1'), s2=document.getElementById('s2');
@@ -114,11 +114,11 @@ const promo=document.getElementById('promo'), pt=document.getElementById('ptimer
 function pop(){promo.classList.add('show'); setTimeout(()=>fx.burst(promo,24),180); pt.style.transition='none'; pt.style.transform='scaleX(1)'; void pt.offsetWidth; pt.style.transition='transform '+SHOW+'ms linear'; pt.style.transform='scaleX(0)'; setTimeout(()=>promo.classList.remove('show'),SHOW);}
 if(every){setTimeout(pop,Q.get('demo')?1500:20000); setInterval(pop,every*1000);}
 
-// stream timer: counts up from ?start= (default: 12:29 PM PST 11 Dec = 01:59 IST 12 Dec)
+// stream timer: counts up from ?start= (default: 2026-12-11T12:55:00-08:00)
 // ?hours=24 also shows time left; ?timer=off hides it. Uses the real clock, so refreshing never resets it.
 (function(){
   const box=document.getElementById('clock'); if(Q.get('timer')==='off'){box.classList.add('hide');return;}
-  const start=new Date(Q.get('start')||'2026-12-11T12:29:00-08:00').getTime();
+  const start=new Date(Q.get('start')||'2026-12-11T12:55:00-08:00').getTime();
   const hrs=Q.get('hours')===null?24:+Q.get('hours');
   const tm=document.getElementById('tm'), left=document.getElementById('tleft'), lab=document.getElementById('clab');
   if(hrs) lab.textContent=hrs+'H STREAM · TIME LIVE';
