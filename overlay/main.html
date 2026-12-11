@@ -114,16 +114,16 @@ const promo=document.getElementById('promo'), pt=document.getElementById('ptimer
 function pop(){promo.classList.add('show'); setTimeout(()=>fx.burst(promo,24),180); pt.style.transition='none'; pt.style.transform='scaleX(1)'; void pt.offsetWidth; pt.style.transition='transform '+SHOW+'ms linear'; pt.style.transform='scaleX(0)'; setTimeout(()=>promo.classList.remove('show'),SHOW);}
 if(every){setTimeout(pop,Q.get('demo')?1500:20000); setInterval(pop,every*1000);}
 
-// stream timer: counts up from ?start= (default: Mada's Marathon start, 12 PM PST 11 Dec)
+// stream timer: counts up from ?start= (default: 12:29 PM PST 11 Dec = 01:59 IST 12 Dec)
 // ?hours=24 also shows time left; ?timer=off hides it. Uses the real clock, so refreshing never resets it.
 (function(){
   const box=document.getElementById('clock'); if(Q.get('timer')==='off'){box.classList.add('hide');return;}
-  const start=new Date(Q.get('start')||'2026-12-11T12:00:00-08:00').getTime();
+  const start=new Date(Q.get('start')||'2026-12-11T12:29:00-08:00').getTime();
   const hrs=Q.get('hours')===null?24:+Q.get('hours');
   const tm=document.getElementById('tm'), left=document.getElementById('tleft'), lab=document.getElementById('clab');
   if(hrs) lab.textContent=hrs+'H STREAM · TIME LIVE';
   const fmt=ms=>{const t=Math.max(0,Math.floor(ms/1000)),h=Math.floor(t/3600),m=Math.floor(t/60)%60,sec=t%60;return String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(sec).padStart(2,'0');};
-  const draw=()=>{const now=Date.now(); const up=fmt(now-start);
+  const base=lab.textContent; const draw=()=>{const now=Date.now(); if(now<start){lab.textContent='STREAM STARTS IN'; tm.innerHTML=[...fmt(start-now)].map(c=>c===':'?'<i>:</i>':'<b>'+c+'</b>').join(''); left.textContent=hrs?hrs+' HOUR STREAM':''; return;} lab.textContent=base; const up=fmt(now-start);
     tm.innerHTML=[...up].map(c=>c===':'?'<i>:</i>':'<b>'+c+'</b>').join('');
     if(hrs){const rem=start+hrs*3600000-now; left.textContent=rem>0?fmt(rem)+' LEFT':'GOAL REACHED';} else left.textContent='';};
   draw(); setInterval(draw,1000);
