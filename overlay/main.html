@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex">
 <title>MADA x Dooble — Main Overlay</title>
-<link rel="stylesheet" href="overlay.css?v=5">
+<link rel="stylesheet" href="overlay.css?v=6">
 <style>
 html,body{width:1920px;height:1080px}
 /* top-left event card */
@@ -75,11 +75,11 @@ html,body{width:1920px;height:1080px}
   <div class="code glass boot" style="animation-delay:.55s"><div class="lbl" style="font-size:13px;line-height:1.3">USE<br>CODE</div><div class="val" id="code">MADA</div><div class="on">ON <img src="assets/dooble_icon.webp" alt="">DOOBLE</div><span class="shine"></span></div>
 </div>
 
-<script src="ticker.js?v=5"></script>
+<script src="ticker.js?v=6"></script>
 <script>
 const Q=new URLSearchParams(location.search);
 const code=(Q.get('code')||'MADA').toUpperCase();
-const cEl=document.getElementById('code'), pEl=document.getElementById('pcode'); cEl.textContent=code; pEl.textContent=code; fx.split(cEl,'wv chrome'); fx.split(pEl,'drop chrome'); fx.motes(document.getElementById('motes'),22);
+const cEl=document.getElementById('code'), pEl=document.getElementById('pcode'); cEl.textContent=code; pEl.textContent=code; fx.split(cEl,'wv','chrome'); fx.split(pEl,'drop','chrome'); fx.motes(document.getElementById('motes'),22);
 if(Q.get('title')==='off') document.getElementById('event').classList.add('hide');
 else if(Q.get('title')) document.getElementById('title').textContent=Q.get('title');
 // guests line (default = marathon guests); ?guests=off hides it

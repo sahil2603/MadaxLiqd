@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex">
 <title>MADA x Dooble — Scenes</title>
-<link rel="stylesheet" href="overlay.css?v=5">
+<link rel="stylesheet" href="overlay.css?v=6">
 <style>
 body{width:1920px;height:1080px;background:transparent}
 html{min-height:100%;background:radial-gradient(50% 60% at 30% 50%,rgba(123,45,230,.38),rgba(123,45,230,0) 70%),radial-gradient(40% 50% at 85% 10%,rgba(91,59,224,.25),rgba(91,59,224,0) 70%),#06030D}
@@ -25,7 +25,7 @@ html{min-height:100%;background:radial-gradient(50% 60% at 30% 50%,rgba(123,45,2
 .col{position:absolute;left:820px;right:120px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:26px}
 .kicker{display:flex;align-items:center;gap:14px}
 .h .drop{animation-delay:calc(var(--i) * .05s + .3s)}
-.h{margin:0;font-weight:900;font-size:120px;line-height:.9;letter-spacing:-.01em;text-transform:uppercase}
+.h{word-spacing:.18em;margin:0;font-weight:900;font-size:120px;line-height:.9;letter-spacing:-.01em;text-transform:uppercase}
 .sub{font-size:24px;color:#D9CBF5;margin:-6px 0 0}
 .count{display:flex;align-items:center;gap:18px}
 .count .t{display:inline-block;font-family:'Chakra Petch',sans-serif;font-weight:700;font-size:72px;letter-spacing:.06em;line-height:1;min-width:250px}
@@ -51,7 +51,7 @@ html{min-height:100%;background:radial-gradient(50% 60% at 30% 50%,rgba(123,45,2
 
 <div class="col">
   <div class="kicker"><span class="live" id="live">LIVE ON KICK</span><span class="lbl" style="font-size:16px">KICK.COM/BADMADA</span></div>
-  <div><h1 class="h chrome" id="h">STARTING SOON</h1><p class="sub" id="sub">MADA'S MARATHON · presented by Dooble</p></div>
+  <div><h1 class="h" id="h">STARTING SOON</h1><p class="sub" id="sub">MADA'S MARATHON · presented by Dooble</p></div>
   <div class="count" id="countWrap"><span class="lbl" style="font-size:16px" id="clbl">STARTING IN</span><span class="t" id="t">--:--</span></div>
   <div class="chips" id="chips"></div>
   <div class="cards">
@@ -63,12 +63,12 @@ html{min-height:100%;background:radial-gradient(50% 60% at 30% 50%,rgba(123,45,2
 </div>
 <div class="foot"><img src="assets/mada_chrome.webp" alt="MADA"><span>×</span><img src="assets/dooble_icon.webp" alt=""><span>18+ ONLY · PLAY RESPONSIBLY</span></div>
 
-<script src="ticker.js?v=5"></script>
+<script src="ticker.js?v=6"></script>
 <script>
 const Q=new URLSearchParams(location.search), s=(Q.get('s')||'starting').toLowerCase();
 const T={starting:['STARTING SOON','STARTING IN'],brb:['BE RIGHT BACK','BACK IN'],ending:['THANKS FOR WATCHING','']};
 const [h,cl]=T[s]||T.starting; document.getElementById('h').textContent=Q.get('h')||h; document.getElementById('clbl').textContent=cl;
-const hEl=document.getElementById('h'); fx.split(hEl,'drop go chrome'); fx.split(document.getElementById('dv'),'wv chrome'); setTimeout(()=>fx.burst(document.getElementById('stage'),28),300); setInterval(()=>fx.burst(document.getElementById('stage'),16),9000);
+const hEl=document.getElementById('h'); fx.split(hEl,'drop go','chrome'); fx.split(document.getElementById('dv'),'wv','chrome'); setTimeout(()=>fx.burst(document.getElementById('stage'),28),300); setInterval(()=>fx.burst(document.getElementById('stage'),16),9000);
 document.querySelectorAll('.soc').forEach((e,i)=>e.style.animationDelay=(.8+i*.15)+'s');
 if(Q.get('sub')) document.getElementById('sub').textContent=Q.get('sub');
 if(Q.get('discord')) document.getElementById('dc').textContent=Q.get('discord');

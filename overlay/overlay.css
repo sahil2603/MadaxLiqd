@@ -92,3 +92,5 @@ html,body{margin:0;background:transparent;overflow:hidden;font-family:Outfit,sys
 @keyframes breathe{50%{transform:scale(1.035)}}
 .tickpop{animation:tp .35s cubic-bezier(.2,1.6,.4,1)}
 @keyframes tp{from{transform:scale(1.12);filter:brightness(1.6)}}
+.chrome{display:inline-block}
+.wv>.chrome,.drop>.chrome{padding:0 .02em}
