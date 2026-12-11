@@ -15,14 +15,16 @@
   ];
   const HOLD = (+Q.get('hold') || 5) * 1000;
 
+  window.TICKER_ITEMS = ITEMS; window.TICKER_ICON = ICON;
   window.mountTicker = function (root) {
-    root.innerHTML = '<div class="tk-ico"></div><div class="tk-txt"><div class="tk-slot"></div></div><div class="tk-bar"><i></i></div>';
-    const ico = root.querySelector('.tk-ico'), slot = root.querySelector('.tk-slot'), bar = root.querySelector('.tk-bar i');
+    root.innerHTML = '<div class="tk-ico"></div><div class="tk-txt"><div class="tk-slot"></div></div><div class="tk-dots">' + ITEMS.map(() => '<b></b>').join('') + '</div><div class="tk-bar"><i></i></div>';
+    const ico = root.querySelector('.tk-ico'), slot = root.querySelector('.tk-slot'), bar = root.querySelector('.tk-bar i'), dots = root.querySelectorAll('.tk-dots b');
     let i = -1;
     function show() {
       i = (i + 1) % ITEMS.length;
       const it = ITEMS[i];
       root.style.setProperty('--tc', it.c);
+      dots.forEach((d, n) => d.classList.toggle('on', n === i));
       ico.classList.remove('pop'); void ico.offsetWidth;
       ico.innerHTML = ICON[it.k]; ico.classList.add('pop');
       const old = slot.querySelector('.tk-line');

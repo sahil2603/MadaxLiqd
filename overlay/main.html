@@ -7,61 +7,93 @@
 <link rel="stylesheet" href="overlay.css">
 <style>
 html,body{width:1920px;height:1080px}
-/* corner brackets */
-.cn{position:absolute;width:56px;height:56px;border:3px solid rgba(176,112,255,.85);filter:drop-shadow(0 0 8px rgba(155,77,255,.8))}
-.cn.tl{left:18px;top:18px;border-right:0;border-bottom:0;border-top-left-radius:14px}
-.cn.tr{right:18px;top:18px;border-left:0;border-bottom:0;border-top-right-radius:14px}
-.cn.bl{left:18px;bottom:18px;border-right:0;border-top:0;border-bottom-left-radius:14px}
-.cn.br{right:18px;bottom:18px;border-left:0;border-top:0;border-bottom-right-radius:14px}
-/* top-left event tag */
-.event{position:absolute;left:44px;top:40px;display:flex;align-items:center;gap:20px;padding:12px 26px 12px 14px;border-radius:999px}
-.av{position:relative;width:64px;height:64px;flex:none}
-.av img{width:64px;height:64px;border-radius:50%;display:block}
-.ev-t{font-weight:900;font-size:26px;letter-spacing:.04em;line-height:1;text-transform:uppercase}
-.ev-s{margin-top:6px;font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:14px;letter-spacing:.2em;color:var(--pl);display:flex;align-items:center;gap:10px}
-.live{display:inline-flex;align-items:center;gap:7px;color:#fff;background:#E5183A;padding:3px 9px 3px 8px;border-radius:6px;font-size:12px;letter-spacing:.16em}
-.live::before{content:"";width:7px;height:7px;border-radius:50%;background:#fff;animation:blink 1.4s ease-in-out infinite}
-@keyframes blink{50%{opacity:.25}}
-/* bottom row */
-.row{position:absolute;left:44px;right:44px;bottom:40px;display:flex;align-items:flex-end;justify-content:space-between;gap:20px}
-.lock{position:relative;height:72px;display:flex;align-items:center;gap:16px;padding:0 24px;border-radius:18px}
-.lock .mada{height:30px;display:block;filter:drop-shadow(0 2px 6px rgba(0,0,0,.6))}
+/* top-left event card */
+.event{position:absolute;left:46px;top:42px;display:flex;align-items:center;gap:24px;padding:14px 30px 14px 16px;border-radius:999px;animation:inL .9s cubic-bezier(.2,.9,.2,1) both}
+.av{position:relative;width:70px;height:70px;flex:none}
+.av img{width:70px;height:70px;border-radius:50%;display:block}
+.ev-t{font-weight:900;font-size:28px;letter-spacing:.04em;line-height:1;text-transform:uppercase}
+.ev-s{margin-top:8px;display:flex;align-items:center;gap:12px;font-size:14px;height:22px;overflow:hidden;position:relative;min-width:380px}
+.ev-s .rot{position:absolute;left:0;top:0;display:flex;align-items:center;gap:12px;white-space:nowrap;transition:transform .7s cubic-bezier(.2,.9,.2,1),opacity .5s}
+.ev-s .rot.off{transform:translateY(120%);opacity:0}
+.guest{font-family:'Chakra Petch',sans-serif;font-weight:700;font-size:13px;letter-spacing:.12em;padding:2px 9px;border-radius:6px;background:rgba(155,77,255,.22);box-shadow:inset 0 0 0 1px rgba(200,160,255,.35)}
+/* bottom dock */
+.row{position:absolute;left:46px;right:46px;bottom:42px;display:flex;align-items:flex-end;justify-content:space-between;gap:20px;animation:inU .9s .15s cubic-bezier(.2,.9,.2,1) both}
+.lock{height:76px;display:flex;align-items:center;gap:16px;padding:0 26px;border-radius:20px}
+.lock .mada{height:32px;display:block;filter:drop-shadow(0 2px 6px rgba(0,0,0,.6))}
 .lock .x{font-size:22px;color:var(--pl);font-weight:500}
-.lock .dicon{height:38px;display:block}
-.lock .dtext{height:26px;display:block;margin-left:-6px}
-.row .ticker{width:500px}
-.code{position:relative;height:72px;display:flex;align-items:center;gap:16px;padding:0 10px 0 22px;border-radius:18px;overflow:hidden}
-.code .lbl{font-family:'Chakra Petch',sans-serif;font-weight:700;font-size:13px;letter-spacing:.24em;color:var(--pl);line-height:1.25}
-.code .val{font-weight:900;font-size:40px;letter-spacing:.06em;line-height:1;background:linear-gradient(180deg,#fff 0%,#E9DDFF 45%,#9E8BC4 55%,#fff 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.code .on{display:flex;align-items:center;gap:8px;height:52px;padding:0 16px 0 10px;border-radius:12px;background:linear-gradient(135deg,#7B5CFF,#5B3BE0);font-weight:800;font-size:18px;box-shadow:0 0 22px rgba(123,92,255,.55)}
-.code .on img{height:30px}
-.code::after{content:"";position:absolute;top:0;bottom:0;width:90px;left:-120px;background:linear-gradient(100deg,transparent,rgba(255,255,255,.22),transparent);animation:shine 6s ease-in-out infinite}
-@keyframes shine{0%,70%{transform:translateX(0)}100%{transform:translateX(560px)}}
-.hide{display:none!important}
+.lock .dicon{height:40px;display:block;animation:bob 4s ease-in-out infinite}
+.lock .dtext{height:27px;display:block;margin-left:-6px}
+@keyframes bob{50%{transform:translateY(-3px) rotate(-4deg)}}
+.row .ticker{width:540px}
+.code{height:76px;display:flex;align-items:center;gap:16px;padding:0 10px 0 24px;border-radius:20px;overflow:hidden}
+.code .val{font-weight:900;font-size:42px;letter-spacing:.06em;line-height:1}
+.code .on{display:flex;align-items:center;gap:8px;height:54px;padding:0 18px 0 10px;border-radius:14px;background:linear-gradient(135deg,#8B6BFF,#5B3BE0);font-weight:800;font-size:18px;box-shadow:0 0 24px rgba(123,92,255,.6),inset 0 1px 0 rgba(255,255,255,.3)}
+.code .on img{height:32px}
+.code .shine{position:absolute!important;inset:0;overflow:hidden;border-radius:inherit;z-index:4}
+.code .shine::after{content:"";position:absolute;top:0;bottom:0;width:90px;left:-120px;background:linear-gradient(100deg,transparent,rgba(255,255,255,.25),transparent);animation:shine 6s ease-in-out infinite}
+@keyframes shine{0%,70%{transform:translateX(0)}100%{transform:translateX(620px)}}
+/* promo card that pops up every few minutes */
+.promo{position:absolute;right:46px;bottom:136px;width:470px;padding:26px 28px 30px;border-radius:26px;display:flex;flex-direction:column;gap:14px;transform:translateY(40px) scale(.94);opacity:0;transition:transform .7s cubic-bezier(.2,1.3,.4,1),opacity .5s}
+.promo.show{transform:none;opacity:1}
+.promo .top{display:flex;align-items:center;justify-content:space-between}
+.promo .brand{display:flex;align-items:center;gap:10px}
+.promo .brand img:first-child{height:46px}.promo .brand img:last-child{height:32px}
+.promo .big{display:flex;align-items:baseline;gap:14px}
+.promo .big b{font-weight:900;font-size:70px;letter-spacing:.05em;line-height:1}
+.promo p{margin:0;font-size:17px;line-height:1.45;color:#E2D6FF}
+.promo .url{display:flex;align-items:center;justify-content:space-between;gap:12px;background:linear-gradient(135deg,#8B6BFF,#5B3BE0);border-radius:14px;padding:14px 18px;font-weight:800;font-size:20px;box-shadow:0 0 30px rgba(123,92,255,.55)}
+.promo .timer{position:absolute!important;left:28px;right:28px;bottom:12px;height:3px;border-radius:2px;background:rgba(255,255,255,.08);overflow:hidden}
+.promo .timer i{display:block;height:100%;background:#C9A8FF;transform-origin:left}
+@keyframes inL{from{transform:translateX(-40px);opacity:0}}
+@keyframes inU{from{transform:translateY(40px);opacity:0}}
 </style>
 </head>
 <body>
-<div class="cn tl"></div><div class="cn tr"></div><div class="cn bl"></div><div class="cn br"></div>
+<div class="event glass slow" id="event">
+  <div class="av"><img src="assets/mada_avatar.webp" alt="MADA"><i class="hud c"></i><i class="hud a"></i><i class="hud b"></i></div>
+  <div>
+    <div class="ev-t chrome" id="title">MADA'S MARATHON</div>
+    <div class="ev-s">
+      <div class="rot" id="s1"><span class="live">LIVE</span><span class="lbl" style="font-size:14px">KICK.COM/BADMADA</span></div>
+      <div class="rot off" id="s2"><span class="lbl" style="font-size:13px">WITH</span><span id="guests"></span></div>
+    </div>
+  </div>
+</div>
 
-<div class="event glass" id="event">
-  <div class="av"><img src="assets/mada_avatar.webp" alt="MADA"><i class="ring r3"></i><i class="ring r1"></i><i class="ring r2"></i></div>
-  <div><div class="ev-t" id="title">MADA'S MARATHON</div><div class="ev-s"><span class="live">LIVE</span>KICK.COM/BADMADA</div></div>
+<div class="promo glass" id="promo">
+  <div class="top"><div class="brand"><img src="assets/dooble_icon.webp" alt=""><img src="assets/dooble_text_white.webp" alt="Dooble"></div><span class="lbl" style="font-size:12px">MADA'S MAIN CASINO</span></div>
+  <div class="big"><span class="lbl" style="font-size:14px">CODE</span><b class="chrome" id="pcode">MADA</b></div>
+  <p>Sign up on Dooble with code MADA and play with the community. Originals, slots, live casino and sports.</p>
+  <div class="url"><span>dooble.com</span><span>CODE MADA →</span></div>
+  <div class="timer"><i id="ptimer"></i></div>
 </div>
 
 <div class="row">
-  <div class="lock glass"><img class="mada" src="assets/mada_chrome.webp" alt="MADA"><span class="x">×</span><img class="dicon" src="assets/dooble_icon.webp" alt=""><img class="dtext" src="assets/dooble_text_white.webp" alt="Dooble"><span class="sweep"></span></div>
+  <div class="lock glass slow"><img class="mada" src="assets/mada_chrome.webp" alt="MADA"><span class="x">×</span><img class="dicon" src="assets/dooble_icon.webp" alt=""><img class="dtext" src="assets/dooble_text_white.webp" alt="Dooble"></div>
   <div class="ticker glass" id="tk"></div>
-  <div class="code glass"><div class="lbl">USE<br>CODE</div><div class="val" id="code">MADA</div><div class="on">ON <img src="assets/dooble_icon.webp" alt="">DOOBLE</div></div>
+  <div class="code glass"><div class="lbl" style="font-size:13px;line-height:1.3">USE<br>CODE</div><div class="val chrome" id="code">MADA</div><div class="on">ON <img src="assets/dooble_icon.webp" alt="">DOOBLE</div><span class="shine"></span></div>
 </div>
 
 <script src="ticker.js"></script>
 <script>
 const Q=new URLSearchParams(location.search);
+const code=(Q.get('code')||'MADA').toUpperCase();
+document.getElementById('code').textContent=code; document.getElementById('pcode').textContent=code;
 if(Q.get('title')==='off') document.getElementById('event').classList.add('hide');
 else if(Q.get('title')) document.getElementById('title').textContent=Q.get('title');
-if(Q.get('code')) document.getElementById('code').textContent=Q.get('code').toUpperCase();
-if(Q.get('corners')!=='on') document.querySelectorAll('.cn').forEach(e=>e.classList.add('hide'));
+// guests line (default = marathon guests); ?guests=off hides it
+const g=Q.get('guests')===null?'FRAIZER,JARVIS,NIKAN,FRIDA??':Q.get('guests');
+const s1=document.getElementById('s1'), s2=document.getElementById('s2');
+if(g && g!=='off'){
+  document.getElementById('guests').innerHTML=g.split(',').map(x=>'<span class="guest">'+x.trim().replace(/[<>&"]/g,'')+'</span>').join(' ');
+  let a=true; setInterval(()=>{a=!a; s1.classList.toggle('off',!a); s2.classList.toggle('off',a);},6000);
+}
 mountTicker(document.getElementById('tk'));
+// promo pop-up: every ?promo= seconds (default 150), shown for 14s; ?promo=off disables
+const every=Q.get('promo')==='off'?0:(+Q.get('promo')||150);
+const promo=document.getElementById('promo'), pt=document.getElementById('ptimer'), SHOW=14000;
+function pop(){promo.classList.add('show'); pt.style.transition='none'; pt.style.transform='scaleX(1)'; void pt.offsetWidth; pt.style.transition='transform '+SHOW+'ms linear'; pt.style.transform='scaleX(0)'; setTimeout(()=>promo.classList.remove('show'),SHOW);}
+if(every){setTimeout(pop,Q.get('demo')?1500:20000); setInterval(pop,every*1000);}
 </script>
 </body>
 </html>

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>MADA x Dooble — Scenes</title>
+<link rel="stylesheet" href="overlay.css">
+<style>
+html,body{width:1920px;height:1080px}
+body{background:radial-gradient(50% 60% at 30% 50%,rgba(123,45,230,.38),rgba(123,45,230,0) 70%),radial-gradient(40% 50% at 85% 10%,rgba(91,59,224,.25),rgba(91,59,224,0) 70%),#06030D}
+.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(155,77,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(155,77,255,.07) 1px,transparent 1px);background-size:64px 64px;-webkit-mask:radial-gradient(70% 70% at 40% 50%,#000,transparent)}
+.dot{position:absolute;width:4px;height:4px;border-radius:50%;background:#D9B8FF;box-shadow:0 0 10px #9B4DFF;opacity:.0;animation:float 9s linear infinite}
+@keyframes float{0%{transform:translateY(0);opacity:0}15%{opacity:.9}100%{transform:translateY(-420px);opacity:0}}
+/* big rings around the avatar */
+.stage{position:absolute;left:250px;top:50%;width:420px;height:420px;margin-top:-210px}
+.stage img{position:absolute;inset:60px;width:300px;height:300px;border-radius:50%;box-shadow:0 0 80px rgba(155,77,255,.55)}
+.R{position:absolute;border-radius:50%;pointer-events:none}
+.R1{inset:46px;border:4px solid rgba(155,77,255,.9);box-shadow:0 0 30px rgba(155,77,255,.7),inset 0 0 20px rgba(155,77,255,.5)}
+.R2{inset:22px;border:6px solid transparent;border-top-color:#C79BFF;border-right-color:rgba(155,77,255,.6);animation:spin 6s linear infinite;filter:drop-shadow(0 0 10px #9B4DFF)}
+.R3{inset:0;border:3px dashed rgba(210,170,255,.45);animation:spin 30s linear infinite reverse}
+.R4{inset:-34px;border:4px solid transparent;border-bottom-color:rgba(255,255,255,.7);border-left-color:rgba(155,77,255,.5);animation:spin 11s linear infinite}
+.R5{inset:-70px;border:2px solid rgba(155,77,255,.18)}
+.R6{inset:-70px;border:2px solid transparent;border-top-color:rgba(199,155,255,.8);animation:spin 18s linear infinite}
+/* right column */
+.col{position:absolute;left:820px;right:120px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:26px}
+.kicker{display:flex;align-items:center;gap:14px}
+.h{margin:0;font-weight:900;font-size:120px;line-height:.9;letter-spacing:-.01em;text-transform:uppercase}
+.sub{font-size:24px;color:#D9CBF5;margin:-6px 0 0}
+.count{display:flex;align-items:center;gap:18px}
+.count .t{font-family:'Chakra Petch',sans-serif;font-weight:700;font-size:72px;letter-spacing:.06em;line-height:1;min-width:250px}
+.chips{display:flex;gap:10px;flex-wrap:wrap}
+.chip{font-family:'Chakra Petch',sans-serif;font-weight:700;font-size:18px;letter-spacing:.12em;padding:8px 16px;border-radius:10px;background:rgba(155,77,255,.2);box-shadow:inset 0 0 0 1px rgba(200,160,255,.4)}
+.cards{display:flex;gap:16px;flex-wrap:wrap}
+.soc{display:flex;align-items:center;gap:12px;padding:12px 20px 12px 12px;border-radius:16px}
+.soc .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.08)}
+.soc .ic svg{width:24px;height:24px}
+.soc b{display:block;font-size:20px}.soc small{display:block;font-family:'Chakra Petch',sans-serif;font-size:11px;letter-spacing:.2em;color:var(--pl);margin-top:2px}
+.dcode{display:flex;align-items:center;gap:20px;padding:16px 16px 16px 24px;border-radius:20px;align-self:flex-start}
+.dcode .v{font-weight:900;font-size:54px;letter-spacing:.06em;line-height:1}
+.dcode .on{display:flex;align-items:center;gap:10px;padding:12px 20px 12px 12px;border-radius:14px;background:linear-gradient(135deg,#8B6BFF,#5B3BE0);font-weight:800;font-size:22px;box-shadow:0 0 30px rgba(123,92,255,.6)}
+.dcode .on img{height:38px}
+.foot{position:absolute;left:0;right:0;bottom:34px;display:flex;justify-content:center;gap:16px;align-items:center;font-family:'Chakra Petch',sans-serif;font-size:14px;letter-spacing:.24em;color:#9C8BBE}
+.foot img{height:22px}
+</style>
+</head>
+<body>
+<div class="grid"></div>
+<div id="dots"></div>
+<div class="stage"><i class="R R5"></i><i class="R R6"></i><i class="R R4"></i><i class="R R3"></i><i class="R R2"></i><i class="R R1"></i><img src="assets/mada_avatar.webp" alt="MADA"></div>
+
+<div class="col">
+  <div class="kicker"><span class="live" id="live">LIVE ON KICK</span><span class="lbl" style="font-size:16px">KICK.COM/BADMADA</span></div>
+  <div><h1 class="h chrome" id="h">STARTING SOON</h1><p class="sub" id="sub">MADA'S MARATHON · presented by Dooble</p></div>
+  <div class="count" id="countWrap"><span class="lbl" style="font-size:16px" id="clbl">STARTING IN</span><span class="t" id="t">--:--</span></div>
+  <div class="chips" id="chips"></div>
+  <div class="cards">
+    <div class="soc glass slow"><span class="ic" style="color:#fff"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M17.8 3h3.1l-6.8 7.8L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L1.9 3h6.4l4.4 5.8L17.8 3Zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5Z"/></svg></span><span><b>@BadMadaFKR</b><small>X</small></span></div>
+    <div class="soc glass slow"><span class="ic" style="color:#FF3B3B"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.8 15.1V8.9l5.8 3.1-5.8 3.1Z"/></svg></span><span><b>@TheBadMada</b><small>YOUTUBE</small></span></div>
+    <div class="soc glass slow"><span class="ic" style="color:#8C96FF"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18.2 18.2 0 0 0-5.6 0L8.6 3a19.5 19.5 0 0 0-4.9 1.5C.6 9.1-.3 13.6.1 18.1a19.8 19.8 0 0 0 6 3l1.3-2a12.8 12.8 0 0 1-2-1l.5-.4a14 14 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2a19.7 19.7 0 0 0 6-3c.5-5.2-.8-9.7-3.4-13.7ZM8 15.3c-1.2 0-2.2-1.1-2.2-2.4S6.8 10.5 8 10.5s2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Z"/></svg></span><span><b id="dc">MADA COMMUNITY</b><small>DISCORD</small></span></div>
+  </div>
+  <div class="dcode glass"><span class="lbl" style="font-size:15px;line-height:1.3">SIGN UP<br>WITH CODE</span><span class="v chrome">MADA</span><span class="on">ON <img src="assets/dooble_icon.webp" alt="">DOOBLE</span></div>
+</div>
+<div class="foot"><img src="assets/mada_chrome.webp" alt="MADA"><span>×</span><img src="assets/dooble_icon.webp" alt=""><span>18+ ONLY · PLAY RESPONSIBLY</span></div>
+
+<script>
+const Q=new URLSearchParams(location.search), s=(Q.get('s')||'starting').toLowerCase();
+const T={starting:['STARTING SOON','STARTING IN'],brb:['BE RIGHT BACK','BACK IN'],ending:['THANKS FOR WATCHING','']};
+const [h,cl]=T[s]||T.starting; document.getElementById('h').textContent=Q.get('h')||h; document.getElementById('clbl').textContent=cl;
+if(Q.get('sub')) document.getElementById('sub').textContent=Q.get('sub');
+if(Q.get('discord')) document.getElementById('dc').textContent=Q.get('discord');
+if(s==='ending'){document.getElementById('live').textContent='SEE YOU NEXT TIME';}
+const g=Q.get('guests')===null?'FRAIZER,JARVIS,NIKAN,FRIDA??':Q.get('guests');
+if(g&&g!=='off') document.getElementById('chips').innerHTML='<span class="lbl" style="font-size:14px;align-self:center;margin-right:6px">GUESTS</span>'+g.split(',').map(x=>'<span class="chip">'+x.trim().replace(/[<>&"]/g,'')+'</span>').join('');
+// countdown: ?min=10 (from when the scene loads) or ?at=2026-12-11T12:00:00-08:00
+const t=document.getElementById('t'); let end=null;
+if(Q.get('at')) end=new Date(Q.get('at')).getTime(); else if(Q.get('min')) end=Date.now()+(+Q.get('min'))*60000;
+if(s==='ending'||!end) document.getElementById('countWrap').classList.add('hide');
+else{const tick=()=>{const d=Math.max(0,end-Date.now()),m=Math.floor(d/60000),sec=Math.floor(d/1000)%60;t.textContent=d?String(m).padStart(2,'0')+':'+String(sec).padStart(2,'0'):'ANY SECOND';};tick();setInterval(tick,500);}
+// floating particles
+const D=document.getElementById('dots');for(let i=0;i<26;i++){const e=document.createElement('i');e.className='dot';e.style.left=(Math.random()*100)+'%';e.style.top=(55+Math.random()*50)+'%';e.style.animationDelay=(-Math.random()*9)+'s';e.style.animationDuration=(7+Math.random()*6)+'s';D.appendChild(e);}
+</script>
+</body>
+</html>
