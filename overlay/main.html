@@ -73,7 +73,7 @@ html,body{width:1920px;height:1080px}
   </div>
 </div>
 
-<div class="clock glass slow boot" id="clock" style="animation-delay:.15s">
+<div class="clock glass slow boot hide" id="clock" style="animation-delay:.15s">
   <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><i class="hud a"></i></div>
   <div><div class="lab" id="clab">STREAM TIME</div><div class="tm" id="tm"></div><div class="left" id="tleft"></div></div>
 </div>
@@ -110,14 +110,14 @@ if(g && g!=='off'){
 mountTicker(document.getElementById('tk'));
 // promo pop-up: every ?promo= seconds (default 150), shown for 14s; ?promo=off disables
 const every=Q.get('promo')==='off'?0:(+Q.get('promo')||150);
-const promo=document.getElementById('promo'), pt=document.getElementById('ptimer'), SHOW=14000;
+const promo=document.getElementById('promo'), pt=document.getElementById('ptimer'), SHOW=(+Q.get('show')||6)*1000;
 function pop(){promo.classList.add('show'); setTimeout(()=>fx.burst(promo,24),180); pt.style.transition='none'; pt.style.transform='scaleX(1)'; void pt.offsetWidth; pt.style.transition='transform '+SHOW+'ms linear'; pt.style.transform='scaleX(0)'; setTimeout(()=>promo.classList.remove('show'),SHOW);}
 if(every){setTimeout(pop,Q.get('demo')?1500:20000); setInterval(pop,every*1000);}
 
 // stream timer: counts up from ?start= (default: 2026-12-11T12:55:00-08:00)
 // ?hours=24 also shows time left; ?timer=off hides it. Uses the real clock, so refreshing never resets it.
 (function(){
-  const box=document.getElementById('clock'); if(Q.get('timer')==='off'){box.classList.add('hide');return;}
+  const box=document.getElementById('clock'); if(Q.get('timer')!=='on'){return;} box.classList.remove('hide');
   const start=new Date(Q.get('start')||'2026-12-11T12:55:00-08:00').getTime();
   const hrs=Q.get('hours')===null?24:+Q.get('hours');
   const tm=document.getElementById('tm'), left=document.getElementById('tleft'), lab=document.getElementById('clab');
