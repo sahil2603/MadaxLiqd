@@ -77,11 +77,14 @@ if(Q.get('discord')) document.getElementById('dc').textContent=Q.get('discord');
 if(s==='ending'){document.getElementById('live').textContent='SEE YOU NEXT TIME';}
 const g=Q.get('guests');
 if(g&&g!=='off') document.getElementById('chips').innerHTML='<span class="lbl" style="font-size:14px;align-self:center;margin-right:6px">GUESTS</span>'+g.split(',').map(x=>'<span class="chip">'+x.trim().replace(/[<>&"]/g,'')+'</span>').join('');
-// countdown: ?min=10 (from when the scene loads) or ?at=2026-12-11T12:00:00-08:00
-const t=document.getElementById('t'); let end=null;
+// timer: ?min=10 or ?at=... counts DOWN; otherwise Starting/BRB count UP from the moment the screen is shown
+const t=document.getElementById('t'), clbl=document.getElementById('clbl'); let end=null;
 if(Q.get('at')) end=new Date(Q.get('at')).getTime(); else if(Q.get('min')) end=Date.now()+(+Q.get('min'))*60000;
-if(s==='ending'||!end) document.getElementById('countWrap').classList.add('hide');
-else{const tick=()=>{const d=Math.max(0,end-Date.now()),m=Math.floor(d/60000),sec=Math.floor(d/1000)%60;const v=d?String(m).padStart(2,'0')+':'+String(sec).padStart(2,'0'):'ANY SECOND'; if(t.textContent!==v){t.textContent=v; t.classList.remove('tickpop'); void t.offsetWidth; t.classList.add('tickpop');}};tick();setInterval(tick,500);}
+const up=(ms)=>{const x=Math.floor(ms/1000),h=Math.floor(x/3600),m=Math.floor(x/60)%60,sec=x%60;return (h?h+':'+String(m).padStart(2,'0'):String(m).padStart(2,'0'))+':'+String(sec).padStart(2,'0');};
+const show=v=>{if(t.textContent!==v){t.textContent=v; t.classList.remove('tickpop'); void t.offsetWidth; t.classList.add('tickpop');}};
+if(s==='ending'||Q.get('timer')==='off') document.getElementById('countWrap').classList.add('hide');
+else if(end){const tick=()=>{const d=Math.max(0,end-Date.now()),m=Math.floor(d/60000),sec=Math.floor(d/1000)%60; show(d?String(m).padStart(2,'0')+':'+String(sec).padStart(2,'0'):'ANY SECOND');};tick();setInterval(tick,500);}
+else{const t0=Date.now(); clbl.textContent=s==='brb'?'AWAY FOR':'SCREEN UP FOR'; const tick=()=>show(up(Date.now()-t0)); tick(); setInterval(tick,500);}
 // floating particles
 const D=document.getElementById('dots');for(let i=0;i<26;i++){const e=document.createElement('i');e.className='dot';e.style.left=(Math.random()*100)+'%';e.style.top=(55+Math.random()*50)+'%';e.style.animationDelay=(-Math.random()*9)+'s';e.style.animationDuration=(7+Math.random()*6)+'s';D.appendChild(e);}
 fit1080();

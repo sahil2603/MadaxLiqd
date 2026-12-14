@@ -23,7 +23,7 @@ html,body{width:1920px;height:1080px}
 .clock .ic{position:relative;width:44px;height:44px;flex:none;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.16),rgba(155,77,255,.12))}
 .clock .ic svg{width:22px;height:22px;color:#E9D6FF}
 .clock .ic .hud.a{inset:-4px;border-width:2px}
-.clock .lab{font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:10.5px;letter-spacing:.2em;color:var(--pl);line-height:1}
+.clock .lab{font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:12px;letter-spacing:.2em;color:var(--pl);line-height:1}
 .clock .tm{font-family:'Chakra Petch',sans-serif;font-weight:700;font-size:26px;line-height:1.05;margin-top:4px;display:flex}
 .clock .tm b{display:inline-block;width:.62em;text-align:center;font-weight:700}
 .clock .tm i{display:inline-block;width:.3em;text-align:center;font-style:normal;color:var(--pl)}
@@ -114,18 +114,23 @@ const promo=document.getElementById('promo'), pt=document.getElementById('ptimer
 function pop(){promo.classList.add('show'); setTimeout(()=>fx.burst(promo,24),180); pt.style.transition='none'; pt.style.transform='scaleX(1)'; void pt.offsetWidth; pt.style.transition='transform '+SHOW+'ms linear'; pt.style.transform='scaleX(0)'; setTimeout(()=>promo.classList.remove('show'),SHOW);}
 if(every){setTimeout(pop,Q.get('demo')?1500:20000); setInterval(pop,every*1000);}
 
-// stream timer: counts up from ?start= (default: 2026-12-11T12:55:00-08:00)
-// ?hours=24 also shows time left; ?timer=off hides it. Uses the real clock, so refreshing never resets it.
+// LIVE FOR timer (count-up, for clipping). Starts when the overlay first loads for a stream and survives refreshes;
+// it starts fresh automatically if the overlay has been closed for 30+ min (= next stream).
+// ?start=ISO-time to set it exactly, ?reset=1 to start from 0 now, ?timer=off to hide.
 (function(){
-  const box=document.getElementById('clock'); if(Q.get('timer')!=='on'){return;} box.classList.remove('hide');
-  const start=new Date(Q.get('start')||'2026-12-11T12:55:00-08:00').getTime();
-  const hrs=Q.get('hours')===null?24:+Q.get('hours');
+  const box=document.getElementById('clock'); if(Q.get('timer')==='off'){return;} box.classList.remove('hide');
+  const K='madaLiveStart', S='madaLiveSeen', now0=Date.now(); let start=now0;
+  try{
+    if(Q.get('start')) start=new Date(Q.get('start')).getTime();
+    else{const last=+localStorage.getItem(S)||0, saved=+localStorage.getItem(K)||0;
+      if(Q.get('reset')||!saved||now0-last>30*60000) localStorage.setItem(K,now0);
+      start=+localStorage.getItem(K);}
+    const ping=()=>{try{localStorage.setItem(S,Date.now())}catch(e){}}; ping(); setInterval(ping,15000);
+  }catch(e){}
   const tm=document.getElementById('tm'), left=document.getElementById('tleft'), lab=document.getElementById('clab');
-  if(hrs) lab.textContent=hrs+'H STREAM · TIME LIVE';
-  const fmt=ms=>{const t=Math.max(0,Math.floor(ms/1000)),h=Math.floor(t/3600),m=Math.floor(t/60)%60,sec=t%60;return String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(sec).padStart(2,'0');};
-  const base=lab.textContent; const draw=()=>{const now=Date.now(); if(now<start){lab.textContent='STREAM STARTS IN'; tm.innerHTML=[...fmt(start-now)].map(c=>c===':'?'<i>:</i>':'<b>'+c+'</b>').join(''); left.textContent=hrs?hrs+' HOUR STREAM':''; return;} lab.textContent=base; const up=fmt(now-start);
-    tm.innerHTML=[...up].map(c=>c===':'?'<i>:</i>':'<b>'+c+'</b>').join('');
-    if(hrs){const rem=start+hrs*3600000-now; left.textContent=rem>0?fmt(rem)+' LEFT':'GOAL REACHED';} else left.textContent='';};
+  lab.textContent='LIVE FOR'; left.style.display='none';
+  const fmt=ms=>{const x=Math.max(0,Math.floor(ms/1000)),h=Math.floor(x/3600),m=Math.floor(x/60)%60,sec=x%60;return String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(sec).padStart(2,'0');};
+  const draw=()=>{tm.innerHTML=[...fmt(Date.now()-start)].map(c=>c===':'?'<i>:</i>':'<b>'+c+'</b>').join('');};
   draw(); setInterval(draw,1000);
 })();
 fit1080();
