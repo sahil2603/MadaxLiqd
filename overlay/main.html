@@ -65,7 +65,7 @@ html,body{width:1920px;height:1080px}
 <div class="event glass slow boot hide" id="event">
   <div class="av"><img src="assets/mada_avatar.webp" alt="MADA"><i class="hud c"></i><i class="hud a"></i><i class="hud b"></i></div>
   <div>
-    <div class="ev-t chrome" id="title">MADA'S MARATHON</div>
+    <div class="ev-t chrome" id="title">MADA × DOOBLE</div>
     <div class="ev-s">
       <div class="rot" id="s1"><span class="live">LIVE</span><span class="lbl" style="font-size:11px;letter-spacing:.16em">KICK.COM/BADMADA</span></div>
       <div class="rot off" id="s2"><span id="guests"></span></div>
@@ -101,7 +101,7 @@ if(Q.get('frame')==='off') document.getElementById('sf').classList.add('hide');
 if(Q.get('title')==='off') document.getElementById('event').classList.add('hide');
 else if(Q.get('title')){document.getElementById('title').textContent=Q.get('title');document.getElementById('event').classList.remove('hide');}
 // guests line (default = marathon guests); ?guests=off hides it
-const g=Q.get('guests')===null?'FRAIZER,JARVIS,NIKAN,FRIDA??':Q.get('guests');
+const g=Q.get('guests');
 const s1=document.getElementById('s1'), s2=document.getElementById('s2');
 if(g && g!=='off'){
   document.getElementById('guests').innerHTML=g.split(',').map(x=>'<span class="guest">'+x.trim().replace(/[<>&"]/g,'')+'</span>').join(' ');

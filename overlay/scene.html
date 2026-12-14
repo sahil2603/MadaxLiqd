@@ -52,7 +52,7 @@ html{min-height:100%;background:radial-gradient(50% 60% at 30% 50%,rgba(123,45,2
 
 <div class="col">
   <div class="kicker"><span class="live" id="live">LIVE ON KICK</span><span class="lbl" style="font-size:16px">KICK.COM/BADMADA</span></div>
-  <div><h1 class="h" id="h">STARTING SOON</h1><p class="sub" id="sub">MADA'S MARATHON · presented by Dooble</p></div>
+  <div><h1 class="h" id="h">STARTING SOON</h1><p class="sub" id="sub">MADA × Dooble · play with code MADA</p></div>
   <div class="count" id="countWrap"><span class="lbl" style="font-size:16px" id="clbl">STARTING IN</span><span class="t" id="t">--:--</span></div>
   <div class="chips" id="chips"></div>
   <div class="cards">
@@ -75,7 +75,7 @@ document.querySelectorAll('.soc').forEach((e,i)=>e.style.animationDelay=(.8+i*.1
 if(Q.get('sub')) document.getElementById('sub').textContent=Q.get('sub');
 if(Q.get('discord')) document.getElementById('dc').textContent=Q.get('discord');
 if(s==='ending'){document.getElementById('live').textContent='SEE YOU NEXT TIME';}
-const g=Q.get('guests')===null?'FRAIZER,JARVIS,NIKAN,FRIDA??':Q.get('guests');
+const g=Q.get('guests');
 if(g&&g!=='off') document.getElementById('chips').innerHTML='<span class="lbl" style="font-size:14px;align-self:center;margin-right:6px">GUESTS</span>'+g.split(',').map(x=>'<span class="chip">'+x.trim().replace(/[<>&"]/g,'')+'</span>').join('');
 // countdown: ?min=10 (from when the scene loads) or ?at=2026-12-11T12:00:00-08:00
 const t=document.getElementById('t'); let end=null;
